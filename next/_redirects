@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (ignored by GitHub Pages). Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+# Path-only rules. Domain-to-domain redirects (thebetterbrief.com, getbetterbriefs.com, getthebluf.com, www) are NOT
+# possible here; set them up as Cloudflare Bulk Redirects or Redirect Rules (see DEPLOY.md).
+/join         /early-access/   301
+/signup       /early-access/   301
+/waitlist     /early-access/   301
+/next/*       /:splat          301

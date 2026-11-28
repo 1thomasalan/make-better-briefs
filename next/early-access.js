@@ -82,6 +82,7 @@
       return;
     }
     summary.classList.remove('on');
+    if (window.mbbTrack) mbbTrack('Early access form submit');
 
     if (C.provider !== 'relay' || !C.FORM_ENDPOINT) {
       // Not connected yet: say so plainly. Nothing is sent or stored; answers stay in the form.

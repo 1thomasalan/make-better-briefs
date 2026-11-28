@@ -1,4 +1,21 @@
 /* Make Better Briefs /next/ shared script: mobile menu, sample lightbox, hero source chips. */
+// Fathom events. window.mbbTrack is a no-op until FATHOM_SITE_ID is set in build.py (then the Fathom script loads).
+window.mbbTrack = function (name) { try { if (window.fathom && typeof window.fathom.trackEvent === 'function') window.fathom.trackEvent(name); } catch (e) {} };
+(function () {
+  var page = document.body.dataset.page || 'page';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (/early-access\/(\?|$)/.test(href)) {
+      mbbTrack('Get early access click: ' + page);
+      var m = href.match(/[?&]plan=([a-z-]+)/);
+      if (m && page === 'pricing') mbbTrack('Pricing plan click: ' + m[1]);
+    } else if (/\.pdf$/i.test(href)) {
+      mbbTrack('Sample PDF open');
+    }
+  });
+})();
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

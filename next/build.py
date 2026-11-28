@@ -1,19 +1,31 @@
-# Make Better Briefs · multi-page site generator (preview at /next/). Run from anywhere:  python3 next/build.py
-# Every page shares one header and footer from this file, so nav, CTAs and legal links stay consistent.
-# Promotion to the root later: set PREVIEW = False, OUT_DIR to the repo root, and ASSET_REL to "assets/".
-import json, os, html as H
+# Make Better Briefs · multi-page site generator. Run from anywhere:  python3 next/build.py [github|cloudflare]
+# Every page shares one header and footer from this file, so nav, CTAs and SEO tags stay consistent.
+# The output folder (next/) is fully self-contained and uses RELATIVE paths everywhere, so the same files work under
+# https://1thomasalan.github.io/make-better-briefs/next/ and at the root of makebetterbriefs.com (Cloudflare Pages).
+# Only 404.html needs an absolute path (it is served at any URL), taken from BASE_PATH below. See DEPLOY.md.
+import json, os, sys, html as H
 
-PREVIEW = True                       # True = /next/ preview: noindex on every page, robots.txt disallows all
+# ---- Deploy target ------------------------------------------------------------------------------------------
+# "github"     = test preview on GitHub Pages (/make-better-briefs/next/): every page noindex, OG image from github.io
+# "cloudflare" = production on Cloudflare Pages at https://makebetterbriefs.com/: indexable
+DEPLOY_TARGET = (sys.argv[1] if len(sys.argv) > 1 else "github")
+assert DEPLOY_TARGET in ("github", "cloudflare"), "target must be github or cloudflare"
+PREVIEW = DEPLOY_TARGET == "github"
 BUILD_DATE = "2026-11-29"
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = HERE                       # where pages are written
+OUT_DIR = HERE                       # where pages are written (deploy this folder as-is)
 SITE = "https://makebetterbriefs.com/"  # canonical, og:url, sitemap, JSON-LD and llms.txt always use the main domain
 PREVIEW_URL = "https://1thomasalan.github.io/make-better-briefs/next/"
 BASE = SITE
-OG_IMAGE = (PREVIEW_URL if PREVIEW else SITE) + "og-image.jpg"  # preview: served from github.io until the domain is live
-ROOT_PATH = "/make-better-briefs/next/" if PREVIEW else "/"          # absolute path, used by 404.html
-ASSET_REL = "../assets/" if PREVIEW else "assets/"                   # shared sample images + PDFs live in /assets/
-ASSET_ABS = "https://1thomasalan.github.io/make-better-briefs/assets/" if PREVIEW else BASE + "assets/"
+OG_IMAGE = (PREVIEW_URL if PREVIEW else SITE) + "og-image.jpg"
+BASE_PATH = "/make-better-briefs/next/" if PREVIEW else "/"   # absolute URL path of the site root, used by 404.html only
+ROOT_PATH = BASE_PATH
+ASSET_REL = "assets/"                # sample images + PDFs live in next/assets/ (copied from the repo's /assets/)
+
+# ---- Search Console + analytics (paste values here, then rebuild) --------------------------------------------
+GSC_VERIFICATION = ""                # Google Search Console "HTML tag" content value, e.g. "abc123..." → <meta name="google-site-verification">
+FATHOM_SITE_ID = ""                  # Fathom Analytics Site ID, e.g. "ABCDEFGH". Empty = no analytics script on any page.
+
 V = "20261129b"                      # cache-buster for css/js
 
 # ---- Early-access form wiring: the ONLY place to change when beehiiv is ready -------------------------------
@@ -121,6 +133,9 @@ def ld_graph(slug, title, desc, crumbs, extra):
     g += extra or []
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
 
+def page_name(slug):
+    return {"": "home", "404.html": "404"}.get(slug, slug.strip("/").replace("/", "-"))
+
 def page(slug, title, desc, body, *, R=None, A=None, scripts="", body_attrs="", head_extra="", crumbs=None, ld=None):
     depth = slug.count("/")
     R = R if R is not None else "../" * depth
@@ -156,8 +171,9 @@ def page(slug, title, desc, body, *, R=None, A=None, scripts="", body_attrs="", 
 <link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preload" href="{R}fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}styles.css?v={V}">
+{f'<meta name="google-site-verification" content="{GSC_VERIFICATION}">' + chr(10) if GSC_VERIFICATION else ""}{f'<script src="https://cdn.usefathom.com/script.js" data-site="{FATHOM_SITE_ID}" defer></script>' + chr(10) if FATHOM_SITE_ID else ""}
 {ld_graph(slug, title, desc, crumbs, ld) if slug != "404.html" else ""}{head_extra}</head>
-<body{body_attrs}>
+<body data-page="{page_name(slug)}"{body_attrs}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
   <a class="brand" href="{R}">{MARK} Make Better Briefs</a>
@@ -676,6 +692,8 @@ def thanks():
 
 DRAFT = '<div class="draft">' + INFO + f'<div><b>Draft — pending review.</b> A plain-language draft, not legal advice. It may change before launch. Last updated {BUILD_DATE}.</div></div>'
 
+HOSTING_NOTE = ("""This preview is hosted on GitHub Pages, which logs visitors' IP addresses for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" rel="noopener">GitHub's note</a>).""" if PREVIEW else
+                "The site is hosted on Cloudflare Pages. Like any web host, Cloudflare processes visitors' IP addresses to deliver the pages and protect the site.")
 def privacy():
     R = "../"
     body = phero(R, "Privacy", "Privacy (draft)", "Privacy, <em>in plain words.</em>", "The early-access list collects your email and, if you choose, a few answers about how you'd use Make Better Briefs. Nothing is sold, and the site sets no cookies.") + f'''
@@ -683,9 +701,10 @@ def privacy():
   {DRAFT}
   <h2>Who we are</h2><p>Make Better Briefs is a One to Better project. Contact details will be added here before the early-access list opens.</p>
   <h2>What we collect</h2><p>Only what you type into the early-access form: your email address (required) and, if you choose, your first name, who you brief, the plan you'd most likely pick, and the first brief you'd make. We also record that you ticked the consent box.</p>
-  <h2>What we don't collect</h2><ul><li>No accounts or passwords. Nothing can be bought, so no payment details.</li><li>No analytics or advertising trackers, and this site sets no cookies.</li><li>Fonts are served from this site, not a third party.</li></ul>
+  <h2>What we don't collect</h2><ul><li>No accounts or passwords. Nothing can be bought, so no payment details.</li><li>No advertising trackers, and this site sets no cookies.</li><li>Fonts are served from this site, not a third party.</li></ul>
+  <h2>Visit statistics</h2><p>{"We use" if FATHOM_SITE_ID else "We plan to use"} <a href="https://usefathom.com/docs/troubleshooting/cookies" rel="noopener">Fathom Analytics</a>, a cookie-free analytics service, to count page visits and a few clicks, such as pressing Get early access, sending the form or opening a sample PDF. Fathom doesn't use cookies. It processes your IP (internet protocol) address and browser type on our behalf to count visits, using site-specific signatures that change daily, and it doesn't tell us who you are. {"" if FATHOM_SITE_ID else "It isn't switched on yet."}</p>
   <h2>Why we use it</h2><ul><li>To email you about early access and the launch.</li><li>To understand who would use Make Better Briefs and which templates and features to build first.</li></ul>
-  <h2>Where it's kept</h2><p>Once the form is connected, your answers will be stored with the email service that sends our emails (we expect to use beehiiv). We'll name the service here before the form goes live. The site itself is hosted on GitHub Pages, which logs visitors' IP (internet protocol) addresses for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" rel="noopener">GitHub's note</a>).</p>
+  <h2>Where it's kept</h2><p>Once the form is connected, your answers will be stored with the email service that sends our emails (we expect to use beehiiv). We'll name the service here before the form goes live. {HOSTING_NOTE}</p>
   <h2>Sharing</h2><p>We don't sell or rent your information. It's shared only with the services that run the list and send the emails.</p>
   <h2>How long we keep it</h2><p>Until you unsubscribe or ask us to delete it. If the project doesn't go ahead, we'll delete the list.</p>
   <h2>Your choices</h2><ul><li>Every email will have an unsubscribe link.</li><li>You can ask for a copy of what we hold, a correction, or deletion.</li></ul>
@@ -711,7 +730,7 @@ def terms():
     return page("terms/", "Terms (draft) · Make Better Briefs", "Plain-language terms draft for the Make Better Briefs preview site and early-access list: preview status, planned pricing and sample briefs.", body, crumbs=[("Terms", "terms/")])
 
 def notfound():
-    R = ROOT_PATH; A = ROOT_PATH + ASSET_REL if PREVIEW else ROOT_PATH + "assets/"
+    R = ROOT_PATH; A = ROOT_PATH + ASSET_REL
     body = f'''<section class="phero"><div class="stars"></div><div class="wrap center">
   <p class="eyebrow">Error 404</p>
   <h1>That page isn't here.</h1>
