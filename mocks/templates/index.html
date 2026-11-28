@@ -206,7 +206,7 @@ document.querySelectorAll('#finder .pill').forEach(p=>p.onclick=()=>{
   document.querySelectorAll('#finder .pill').forEach(q=>q.classList.toggle('on',q===p));
   const k=p.dataset.r;stop();show(idx[k]);
   document.querySelectorAll('.fcard').forEach(c=>{c.classList.toggle('hit',c.dataset.k===k);c.classList.toggle('dim',c.dataset.k!==k)});
-  document.getElementById('match').innerHTML=`Try the <b>${names[k]}</b> family. <a class="seefam" href="#fam">See it below ↓</a>`;
+  document.getElementById('match').innerHTML=`Try the <b>${names[k]}</b> template. <a class="seefam" href="#fam">See it below ↓</a>`;
 });
 addEventListener('resize',()=>show(cur));
 </script>
