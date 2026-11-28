@@ -1,0 +1,30 @@
+# Make Better Briefs
+
+> Make Better Briefs is a web tool, in early access, that turns a topic, a link or notes into a one-page brief: the bottom line up front (BLUF), visuals instead of paragraphs, and a source on every fact. It is a One to Better project. As of 2026-11-29 the brief maker is not open and nothing is for sale; the templates and sample briefs are ready.
+
+Key facts:
+- One-page brief: a single page that explains one topic for one reader, main point first, each supporting fact with its source.
+- BLUF means bottom line up front: putting the main point at the start. U.S. Army Regulation 25-50, para. 1-38b, names it one of two essential requirements of Army writing (https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42124-AR_25-50-007-WEB-13.pdf).
+- Five template families: Executive (planned Free), Team, Small Business, Family, Classroom (planned Pro and Team).
+- Planned launch pricing (not on sale): Free $0 (3 briefs a month, Executive template, PDF, small footer); Pro $8 a month or $72 a year; Team $24 a month for up to 5 people.
+- Unverified claims are marked or left out. Every brief is one letter-size page.
+
+## Pages
+- [Home](https://makebetterbriefs.com/): What Make Better Briefs is, what a one-page brief is, how it differs from a general chat assistant, status and planned pricing.
+- [Templates](https://makebetterbriefs.com/templates/): The five template families (Executive, Team, Small Business, Family, Classroom) and 79 planned template ideas across 18 fields.
+- [Sample briefs](https://makebetterbriefs.com/samples/): Six finished sample one-page briefs with sources, as images and PDFs.
+- [How it works](https://makebetterbriefs.com/how-it-works/): The five-step process (topic, sourced facts, template by reader, one-page brief, export) and what is built versus coming.
+- [Planned pricing](https://makebetterbriefs.com/pricing/): Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet.
+- [FAQ](https://makebetterbriefs.com/faq/): Early access, where facts come from, editing, plans, AI training and data use.
+- [About](https://makebetterbriefs.com/about/): Who makes it (One to Better) and why.
+- [Early access](https://makebetterbriefs.com/early-access/): Join the free early-access list.
+- [Privacy (draft)](https://makebetterbriefs.com/privacy/): Plain-language privacy draft, pending review.
+- [Terms (draft)](https://makebetterbriefs.com/terms/): Plain-language terms draft, pending review.
+
+## Sample briefs
+- [EU AI Act: what the new timeline means (Executive template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-executive.pdf)
+- [Flying soon? Check your ID first (Family template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-family.pdf)
+- [Web & Digital Team Weekly (Team template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-team.pdf)
+- [Winter Weather Plan (Small Business template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-small-business.pdf)
+- [Real or AI? Check that image (Classroom template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-classroom.pdf)
+- [2026 Year in Review (Year in Review template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-year-in-review.pdf)
