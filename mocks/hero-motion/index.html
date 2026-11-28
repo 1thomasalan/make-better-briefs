@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOCK · Hero motion “Sky Drift” · Make Better Briefs</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.mocktag{position:fixed;left:12px;bottom:12px;z-index:50;font:500 11px var(--mono);letter-spacing:.08em;background:#fff;color:var(--ink);padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px -8px #0008}
+.hero .wrap{grid-template-columns:1fr 1fr;padding-top:64px;padding-bottom:64px;min-height:640px}
+/* ---- Sky Drift ---- */
+.drift{position:relative;height:600px;perspective:1400px}
+.drift .stage{position:absolute;inset:-60px -40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  transform:rotateX(14deg) rotateZ(-7deg);transform-origin:50% 50%}
+.col{overflow:hidden;height:100%}
+.track{display:flex;flex-direction:column;gap:18px;animation:up 42s linear infinite;will-change:transform}
+.col:nth-child(2) .track{animation-name:down;animation-duration:52s}
+.col:nth-child(3) .track{animation-duration:36s}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 9px))}}
+@keyframes down{from{transform:translateY(calc(-50% - 9px))}to{transform:translateY(0)}}
+.sheet{border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(8,8,30,.8);border:1px solid rgba(255,255,255,.5);
+  transition:transform .4s ease}
+.sheet img{width:100%;height:auto}
+.drift:hover .track{animation-play-state:paused}
+.drift:hover .sheet:hover{transform:scale(1.04)}
+/* sky fade: briefs dissolve into the dusk at top and bottom */
+.drift::before,.drift::after{content:"";position:absolute;left:-60px;right:-60px;height:34%;z-index:3;pointer-events:none}
+.drift::before{top:-60px;background:linear-gradient(180deg,var(--dusk) 15%,rgba(38,42,82,0))}
+.drift::after{bottom:-60px;background:linear-gradient(0deg,#7a566f 15%,rgba(122,86,111,0))}
+/* source beam */
+.beam{position:absolute;left:-30px;right:-30px;top:54%;height:2px;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--glow) 20%,#fff 50%,var(--glow) 80%,transparent);
+  box-shadow:0 0 18px 4px rgba(246,220,192,.55),0 0 60px 14px rgba(239,185,143,.25);transform:rotate(-7deg);animation:breathe 3.2s ease-in-out infinite}
+.beam::after{content:"";position:absolute;top:-1px;height:4px;width:22%;left:-22%;border-radius:4px;background:#fff;filter:blur(2px);animation:sweep 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.65}}
+@keyframes sweep{to{left:100%}}
+.chips{position:absolute;right:-6px;top:54%;z-index:5;pointer-events:none}
+.chip{position:absolute;right:0;white-space:nowrap;font:500 12px var(--mono);color:var(--ink);background:rgba(255,255,255,.94);
+  border-radius:999px;padding:6px 11px 6px 8px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 24px -10px #0009;
+  opacity:0;animation:rise 4.8s ease-out forwards}
+.chip i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--rose));display:grid;place-items:center;color:var(--night);font-style:normal;font-size:10px;font-weight:700}
+@keyframes rise{0%{opacity:0;transform:translate(10px,-6px) scale(.9)}12%{opacity:1;transform:translate(0,-18px) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-30px,-120px)}}
+@media (prefers-reduced-motion:reduce){.track,.beam,.beam::after{animation:none}.chips{display:none}}
+/* mobile: two horizontal rows drifting opposite ways under the headline */
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .drift{height:420px;margin:0 -24px}
+  .drift .stage{inset:0 -40px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;transform:rotateZ(-5deg)}
+  .col{height:auto;overflow:hidden}
+  .track{flex-direction:row;width:max-content;animation-name:left}
+  .col:nth-child(2) .track{animation-name:right}
+  .col:nth-child(3){display:none}
+  .sheet{width:150px}
+  @keyframes left{to{transform:translateX(calc(-50% - 9px))}}
+  @keyframes right{from{transform:translateX(calc(-50% - 9px))}to{transform:translateX(0)}}
+  .drift::before,.drift::after{display:none}
+  .beam{top:50%;transform:rotate(-5deg)}
+  .chips{right:30px;top:50%}
+}
+</style></head><body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.5" width="16" height="19" rx="3" fill="#efb98f"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#141831" stroke-width="1.8" stroke-linecap="round"/></svg>Make Better Briefs</a>
+  <ul><li><a href="../../#how">How it works</a></li><li><a href="../../#samples">Sample briefs</a></li><li><a href="../../#pricing">Pricing</a></li></ul>
+  <button class="btn btn-primary btn-sm">Start free</button>
+</div></header>
+<section class="hero"><div class="stars"></div><div class="wrap">
+  <div>
+    <p class="eyebrow">Make Better Briefs · by One to Better</p>
+    <h1>One page. <em>Every fact sourced.</em> Ready to share.</h1>
+    <p class="sub">Turn a topic, a link or your notes into a clear, visual one-pager with the bottom line up front and a source on every fact. Export a PDF in minutes.</p>
+    <div class="cta"><button class="btn btn-primary">Make your first brief free</button><a class="btn btn-ghost" href="../../#samples">See sample briefs</a></div>
+    <p class="fine">3 free briefs a month. No credit card.</p>
+  </div>
+  <div class="drift" aria-hidden="true">
+    <div class="stage" id="stage"></div>
+    <div class="beam"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div></section>
+<span class="mocktag">MOCK · hero motion “Sky Drift” · 2026-11-29</span>
+<script>
+const S=["executive","family","team","classroom","small-business"];
+const orders=[[0,1,2,3,4],[3,4,0,1,2],[1,2,4,0,3]];
+const stage=document.getElementById('stage');
+orders.forEach(o=>{const col=document.createElement('div');col.className='col';const t=document.createElement('div');t.className='track';
+  const html=o.map(i=>`<div class="sheet"><img src="../../assets/samples/${S[i]}-thumb.webp" alt=""></div>`).join('');
+  t.innerHTML=html+html;col.appendChild(t);stage.appendChild(col);});
+const src=["eur-lex.europa.eu","tsa.gov","noaa.gov","ready.gov","blog.google","dhs.gov","cdc.gov","council.europa.eu"];
+let n=0;const chips=document.getElementById('chips');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ setInterval(()=>{const c=document.createElement('div');c.className='chip';c.innerHTML=`<i>✓</i>${src[n++%src.length]}`;
+  chips.appendChild(c);setTimeout(()=>c.remove(),5000);},1600);}
+</script>
+</body></html>
