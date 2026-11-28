@@ -27,7 +27,7 @@ def sample(s):
     return f'''<article class="sample {sz}">
   <button class="thumb" data-full="assets/samples/{k}.webp" aria-label="View the {t} sample full size">
     <span class="badge {b}">{"Free" if b=="free" else "Pro"}</span>
-    <img src="assets/samples/{k}-thumb.webp" alt="{t} template sample one-pager: {title}" loading="lazy" width="560" height="725">
+    <img src="assets/samples/{k}-thumb.webp" alt="{t} template sample one-page brief: {title}" loading="lazy" width="560" height="725">
   </button>
   <div class="body">
     <div class="tpl">{t} template</div>
@@ -43,10 +43,10 @@ html=f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make Better Briefs · One page. Every fact sourced.</title>
+<title>Make Better Briefs · One-page brief. Every fact sourced.</title>
 <meta name="description" content="Turn a topic, a link or your notes into a clear, visual one-page brief with the bottom line up front and a source on every fact. By One to Better.">
 <meta property="og:title" content="Make Better Briefs">
-<meta property="og:description" content="One page. Every fact sourced. Ready to share.">
+<meta property="og:description" content="One-page brief. Every fact sourced. Ready to share.">
 <meta property="og:image" content="assets/hero-og.jpg">
 <meta name="theme-color" content="#141831">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 16'%3E%3Crect x='.75' y='.75' width='11.5' height='14.5' rx='1.6' fill='%23141831'/%3E%3Crect x='3' y='3.2' width='7' height='1.7' rx='.6' fill='%23efb98f'/%3E%3Crect x='3' y='7' width='7' height='.9' fill='%239aa0c4'/%3E%3Crect x='3' y='9.4' width='5' height='.9' fill='%239aa0c4'/%3E%3C/svg%3E">
@@ -65,14 +65,15 @@ html=f'''<!doctype html>
 <section class="hero"><div class="stars"></div><div class="wrap">
   <div>
     <p class="eyebrow">Make Better Briefs · by One to Better</p>
-    <h1>One page. <em>Every fact sourced.</em> Ready to share.</h1>
-    <p class="sub">Turn a topic, a link or your notes into a clear, visual one-pager with the bottom line up front and a source on every fact. Export a PDF in minutes.</p>
+    <h1>One-page brief. <em>Every fact sourced.</em> Ready to share.</h1>
+    <p class="sub">Turn a topic, a link or your notes into a clear, visual one-page brief with the bottom line up front and a source on every fact. Export a PDF in minutes.</p>
     <div class="cta"><button class="btn btn-primary" data-mock>Make your first brief free</button><a class="btn btn-ghost" href="#samples">See sample briefs</a></div>
     <p class="fine">3 free briefs a month. No credit card.</p>
   </div>
-  <div class="hero-art">
-    <div class="photo"><img src="assets/hero.webp" alt="A printed one-page brief on an oak desk with coffee and a laptop, in morning window light" width="1584" height="672"></div>
-    <img class="float" src="assets/samples/family-thumb.webp" alt="" aria-hidden="true">
+  <div class="drift" aria-hidden="true">
+    <div class="stage"><div class="col"><div class="track"><div class="sheet"><img src="assets/samples/executive-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/family-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/team-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/classroom-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/small-business-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/executive-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/family-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/team-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/classroom-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/small-business-thumb.webp" alt="" width="560" height="724"></div></div></div><div class="col"><div class="track"><div class="sheet"><img src="assets/samples/classroom-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/executive-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/small-business-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/family-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/team-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/classroom-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/executive-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/small-business-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/family-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/team-thumb.webp" alt="" width="560" height="724"></div></div></div><div class="col"><div class="track"><div class="sheet"><img src="assets/samples/team-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/small-business-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/family-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/executive-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/classroom-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/team-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/small-business-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/family-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/executive-thumb.webp" alt="" width="560" height="724"></div><div class="sheet"><img src="assets/samples/classroom-thumb.webp" alt="" width="560" height="724"></div></div></div></div>
+    <div class="beam"></div>
+    <div class="srcchips" id="srcchips"></div>
   </div>
 </div></section>
 
@@ -90,13 +91,13 @@ html=f'''<!doctype html>
   <div class="steps">
     <div class="step"><div class="n">01</div><div class="tag">Input</div><h3>Drop in anything</h3><p>A topic, a link, a video or your notes.</p></div>
     <div class="step"><div class="n">02</div><div class="tag">Template</div><h3>Pick a template</h3><ul class="pills"><li class="free">Executive · Free</li><li>Team</li><li>Small Business</li><li>Family</li><li>Classroom</li></ul></div>
-    <div class="step"><div class="n">03</div><div class="tag">Brief</div><h3>Get your one-pager</h3><p>The bottom line first, visuals, and a source on every fact.</p></div>
+    <div class="step"><div class="n">03</div><div class="tag">Brief</div><h3>Get your one-page brief</h3><p>The bottom line first, visuals, and a source on every fact.</p></div>
     <div class="step"><div class="n">04</div><div class="tag">Share</div><h3>Export or share</h3><p>Download a PDF or PNG, or share a link.</p></div>
   </div>
 </div></section>
 
 <section id="samples" class="samples"><div class="wrap">
-  <div class="head"><p class="eyebrow">Sample briefs</p><h2>Five templates, five audiences. Real topics, real sources.</h2><p>Every sample below is a finished one-pager on a real, sourced topic. The Executive template is free; all five come with Pro and Team.</p></div>
+  <div class="head"><p class="eyebrow">Sample briefs</p><h2>Five templates, five audiences. Real topics, real sources.</h2><p>Every sample below is a finished one-page brief on a real, sourced topic. The Executive template is free; all five come with Pro and Team.</p></div>
   <div class="sgrid">
     {"".join(sample(s) for s in samples)}
   </div>
@@ -117,11 +118,11 @@ html=f'''<!doctype html>
 </div></section>
 
 <section id="who" style="padding-top:0"><div class="wrap">
-  <div class="head"><p class="eyebrow">Who it’s for</p><h2>Anyone who has to explain something on one page.</h2></div>
+  <div class="head"><p class="eyebrow">Who it’s for</p><h2>Anyone who has to explain something in a one-page brief.</h2></div>
   <div class="cards five">
     <div class="card"><h3>Managers</h3><p>Briefing their boss.</p></div>
     <div class="card"><h3>Teachers and students</h3><p>Lessons, reading and research, made clear.</p></div>
-    <div class="card"><h3>Small business owners</h3><p>Decisions and updates on one page.</p></div>
+    <div class="card"><h3>Small business owners</h3><p>Decisions and updates in a one-page brief.</p></div>
     <div class="card"><h3>Families</h3><p>Sorting a big decision: benefits, a move, a medical plan.</p></div>
     <div class="card"><h3>Creators</h3><p>Turning research into shareable posts.</p></div>
   </div>
@@ -162,7 +163,7 @@ html=f'''<!doctype html>
 </div></section>
 
 <section class="closing"><div class="wrap">
-  <h2>Your next one-pager is three minutes away.</h2>
+  <h2>Your next one-page brief is three minutes away.</h2>
   <p>3 free briefs a month. No credit card.</p>
   <button class="btn btn-primary" data-mock>Make your first brief free</button>
 </div></section>
@@ -181,6 +182,9 @@ document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-mock]').forEach(b=>b.addEventListener('click',()=>mk.classList.add('open')));
 [lb,mk].forEach(o=>o.addEventListener('click',e=>{{if(e.target===o||e.target.matches('.close,[data-close]'))o.classList.remove('open')}}));
 document.addEventListener('keydown',e=>{{if(e.key==='Escape')[lb,mk].forEach(o=>o.classList.remove('open'))}});
+const sc=document.getElementById('srcchips');
+if(sc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{const src=["eur-lex.europa.eu","tsa.gov","noaa.gov","ready.gov","blog.google","dhs.gov","cdc.gov","consilium.europa.eu"];let n=0;
+setInterval(()=>{{if(document.hidden)return;const c=document.createElement('div');c.className='srcchip';c.innerHTML='<i>✓</i>'+src[n++%src.length];sc.appendChild(c);setTimeout(()=>c.remove(),5000)}},1600)}}
 </script>
 </body>
 </html>'''

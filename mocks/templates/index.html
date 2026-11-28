@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOCK · Template library · Make Better Briefs</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.mocktag{position:fixed;left:12px;bottom:12px;z-index:50;font:500 11px var(--mono);letter-spacing:.08em;background:#fff;color:var(--ink);padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px -8px #0008}
+.thero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,var(--night) 0%,var(--dusk) 45%,var(--plum) 85%,#7a566f 100%)}
+.thero .wrap{position:relative;padding:72px 24px 56px}
+.thero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 16px;max-width:760px;text-wrap:balance}
+.thero h1 em{font-style:normal;background:linear-gradient(90deg,var(--glow),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent}
+.thero p.sub{font-size:18px;color:rgba(255,255,255,.8);max-width:620px;margin:0 0 34px}
+.crumb{font:500 12px var(--mono);letter-spacing:.08em;color:rgba(255,255,255,.55);margin:0 0 22px}
+.crumb a{text-decoration:none;color:rgba(255,255,255,.75)}
+/* finder */
+.finder{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 24px;backdrop-filter:blur(8px);max-width:880px}
+.finder .q{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.finder .q:last-child{margin:0}
+.finder .lab{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--glow);width:170px}
+.pill{border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:500 14px var(--sans);cursor:pointer;transition:.15s}
+.pill:hover{background:rgba(255,255,255,.1)}
+.pill.on{background:linear-gradient(135deg,var(--peach),var(--rose));color:var(--night);border-color:transparent}
+.match{margin-top:16px;font-size:15px;color:rgba(255,255,255,.85);min-height:22px}
+.match b{color:var(--glow)}
+/* families */
+.sec{padding:80px 0}
+.sec.white{background:#fff}
+.head{max-width:720px;margin:0 0 36px}
+.head .eyebrow{color:var(--accent2)}
+.head h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em;line-height:1.12;margin:0 0 10px;font-weight:600}
+.head p{color:var(--ink2);margin:0;font-size:17px}
+.fam{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,opacity .25s,filter .25s}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(27,31,54,.45)}
+.fcard.dim{opacity:.35;filter:grayscale(.6)}
+.fcard.hit{box-shadow:0 0 0 2px var(--peach),0 24px 40px -24px rgba(201,138,107,.6)}
+.fcard .pv{position:relative;height:230px;overflow:hidden;background:linear-gradient(160deg,var(--dusk),var(--plum))}
+.fcard .pv img{position:absolute;left:12%;top:10%;width:76%;border-radius:6px;box-shadow:0 16px 30px -12px #000a;transition:transform .5s ease}
+.fcard:hover .pv img{transform:translateY(-22%)}
+.badge{position:absolute;top:10px;right:10px;font:600 10px var(--mono);letter-spacing:.1em;padding:4px 8px;border-radius:999px;z-index:2}
+.badge.free{background:#e9f4ec;color:#23643a}.badge.pro{background:#efe9f7;color:#4a3a7a}
+.fcard .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fcard h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.fcard .for{font-size:13.5px;color:var(--ink2);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+.chips span{font-size:11.5px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--ink2)}
+/* anatomy */
+.anat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.sheetwrap{position:relative;max-width:460px;margin:0 auto}
+.sheetwrap img{border-radius:8px;box-shadow:0 40px 70px -30px rgba(20,24,49,.55);border:1px solid var(--line)}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--rose));color:var(--night);font:700 13px var(--sans);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(239,185,143,.28);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(239,185,143,0)}}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.parts li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.parts .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 13px var(--sans)}
+.parts b{display:block;font-size:16px}
+.parts span{color:var(--ink2);font-size:14.5px}
+/* layouts board */
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.lane{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.lane h4{margin:0 0 10px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lay{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lay small{font:500 10px var(--mono);letter-spacing:.06em;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.lay small.live{background:#e9f4ec;color:#23643a}.lay small.soon{background:#f3efe9;color:#8a6a4a}
+.lay.req{border-style:dashed;color:var(--mute);justify-content:center}
+/* promise strip */
+.promise{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.promise div{background:linear-gradient(160deg,var(--dusk),var(--plum));color:#fff;border-radius:16px;padding:18px}
+.promise b{display:block;font-size:15px;margin-bottom:4px}
+.promise span{font-size:13px;color:rgba(255,255,255,.75)}
+.cta-band{text-align:center;padding:72px 24px;background:linear-gradient(180deg,var(--plum),#8a5f74 60%,var(--peach));color:#fff}
+.cta-band h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;margin:0 0 12px}
+.cta-band p{color:rgba(255,255,255,.85);margin:0 0 24px}
+@media (max-width:980px){.fam,.board{grid-template-columns:repeat(2,1fr)}.promise{grid-template-columns:repeat(2,1fr)}.anat{grid-template-columns:1fr}.finder .lab{width:100%}}
+@media (max-width:560px){.fam,.board,.promise{grid-template-columns:1fr}}
+</style></head><body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.5" width="16" height="19" rx="3" fill="#efb98f"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#141831" stroke-width="1.8" stroke-linecap="round"/></svg>Make Better Briefs</a>
+  <ul><li><a href="#" style="color:#fff">Templates</a></li><li><a href="../../#samples">Sample briefs</a></li><li><a href="../../#pricing">Pricing</a></li></ul>
+  <button class="btn btn-primary btn-sm">Start free</button>
+</div></header>
+
+<section class="thero"><div class="stars"></div><div class="wrap">
+  <p class="crumb"><a href="../../">Home</a> &nbsp;›&nbsp; Templates</p>
+  <h1>Start from who's reading. <em>We'll pick the shape.</em></h1>
+  <p class="sub">Five template families, each built around one kind of reader and the one thing they need to do. Every one puts the bottom line first and a source under every fact.</p>
+  <div class="finder" id="finder">
+    <div class="q"><span class="lab">Who's reading?</span>
+      <button class="pill" data-r="executive">My boss or a board</button><button class="pill" data-r="team">My team</button><button class="pill" data-r="small-business">Customers or members</button><button class="pill" data-r="family">Family and friends</button><button class="pill" data-r="classroom">Students or trainees</button></div>
+    <div class="q"><span class="lab">They need to…</span>
+      <button class="pill" data-r="executive">Decide</button><button class="pill" data-r="team">Stay on track</button><button class="pill" data-r="small-business">Show up or sign up</button><button class="pill" data-r="family">Follow the steps</button><button class="pill" data-r="classroom">Learn a skill</button></div>
+    <p class="match" id="match">Tap one and the right family lights up.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><p class="eyebrow">Template families</p><h2>Five families. One promise: the point first, the proof underneath.</h2><p>Hover a card to scroll the real sample. Executive is free; the rest come with Pro.</p></div>
+  <div class="fam" id="fam"></div>
+</div></section>
+
+<section class="sec white"><div class="wrap anat">
+  <div class="sheetwrap">
+    <img src="../../assets/samples/executive.webp" alt="Executive sample brief: EU AI Act timeline">
+    <span class="pin" style="right:3%;top:1%">1</span>
+    <span class="pin" style="left:-3%;top:28%">2</span>
+    <span class="pin" style="right:-3%;top:40%">3</span>
+    <span class="pin" style="left:-3%;top:68%">4</span>
+    <span class="pin" style="right:-3%;top:82%">5</span>
+    <span class="pin" style="left:-3%;top:93%">6</span>
+  </div>
+  <div>
+    <div class="head"><p class="eyebrow">Anatomy of a brief</p><h2>What every template gets right, whatever the topic.</h2></div>
+    <ol class="parts">
+      <li><span class="n">1</span><div><b>Dated, so it can't go stale quietly</b><span>The date it was true as of sits at the top.</span></div></li>
+      <li><span class="n">2</span><div><b>Bottom line up front</b><span>The answer and the ask in two sentences, before any detail.</span></div></li>
+      <li><span class="n">3</span><div><b>A picture does the explaining</b><span>Timelines, meters and steps instead of paragraphs.</span></div></li>
+      <li><span class="n">4</span><div><b>Options side by side</b><span>Cost and risk on the same scale, with one marked as the pick.</span></div></li>
+      <li><span class="n">5</span><div><b>One clear next step</b><span>What the reader decides or does this week.</span></div></li>
+      <li><span class="n">6</span><div><b>Sources you can click</b><span>Every fact traces to a page, listed in the footer.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><p class="eyebrow">Layouts</p><h2>The library is growing. Here's what's ready and what's next.</h2><p>Each family will hold several layouts. Tell us what you'd use and we'll build it sooner.</p></div>
+  <div class="board">
+    <div class="lane"><h4>Executive</h4><div class="lay">Decision memo<small class="live">READY</small></div><div class="lay">Policy explainer<small class="soon">NEXT</small></div><div class="lay">Board update<small class="soon">NEXT</small></div><div class="lay req">+ Request a layout</div></div>
+    <div class="lane"><h4>Team</h4><div class="lay">Weekly status<small class="live">READY</small></div><div class="lay">Project kickoff<small class="soon">NEXT</small></div><div class="lay">Retro and lessons<small class="soon">NEXT</small></div><div class="lay req">+ Request a layout</div></div>
+    <div class="lane"><h4>Small business</h4><div class="lay">Closure and weather plan<small class="live">READY</small></div><div class="lay">Event and sign-up<small class="soon">NEXT</small></div><div class="lay">Services and prices<small class="soon">NEXT</small></div><div class="lay req">+ Request a layout</div></div>
+    <div class="lane"><h4>Family</h4><div class="lay">Yes/no how-to<small class="live">READY</small></div><div class="lay">Trip checklist<small class="soon">NEXT</small></div><div class="lay">Money basics<small class="soon">NEXT</small></div><div class="lay req">+ Request a layout</div></div>
+    <div class="lane"><h4>Classroom</h4><div class="lay">Skill worksheet<small class="live">READY</small></div><div class="lay">Concept explainer<small class="soon">NEXT</small></div><div class="lay">Vocabulary sheet<small class="soon">NEXT</small></div><div class="lay req">+ Request a layout</div></div>
+  </div>
+</div></section>
+
+<section class="sec white"><div class="wrap">
+  <div class="head"><p class="eyebrow">In every template</p><h2>The fine print, built in.</h2></div>
+  <div class="promise">
+    <div><b>One-page brief, always</b><span>Letter or A4, never a second sheet.</span></div>
+    <div><b>Sourced or left out</b><span>No source, no fact.</span></div>
+    <div><b>Plain words</b><span>Acronyms spelled out the first time.</span></div>
+    <div><b>Your look</b><span>Logo and colors on Pro.</span></div>
+    <div><b>Ready to send</b><span>PDF on Free, PDF and PNG on Pro.</span></div>
+  </div>
+</div></section>
+
+<section class="cta-band"><h2>Pick a family. Bring a topic.</h2><p>Your first three briefs a month are free with the Executive template.</p><button class="btn btn-dark">Make your first brief free</button></section>
+<span class="mocktag">MOCK · Templates page · 2026-11-29</span>
+<script>
+const F=[
+ {k:"executive",n:"Executive",b:"free",f:"For leaders who have 90 seconds and a decision to make.",c:["BLUF box","Timeline","Option cards","Decision line"]},
+ {k:"team",n:"Team",b:"pro",f:"For weekly status your team will actually read.",c:["KPI tiles","Burn-up chart","Kanban lanes","Deadlines"]},
+ {k:"small-business",n:"Small business",b:"pro",f:"For notices and plans customers and members act on.",c:["Illustrated header","Role cards","Calendar dates","Sign-up boxes"]},
+ {k:"family",n:"Family",b:"pro",f:"For plain-English how-tos anyone can follow.",c:["Numbered steps","Yes/no flow","Key numbers"]},
+ {k:"classroom",n:"Classroom",b:"pro",f:"For lessons that teach one skill well.",c:["Goals","Vocabulary chips","3-step check","Exit ticket"]}];
+document.getElementById('fam').innerHTML=F.map(x=>`<article class="fcard" data-k="${x.k}"><div class="pv"><span class="badge ${x.b}">${x.b.toUpperCase()}</span><img src="../../assets/samples/${x.k}-thumb.webp" alt="${x.n} sample brief"></div><div class="bd"><h3>${x.n}</h3><p class="for">${x.f}</p><div class="chips">${x.c.map(s=>`<span>${s}</span>`).join('')}</div></div></article>`).join('');
+const names=Object.fromEntries(F.map(x=>[x.k,x.n]));
+document.querySelectorAll('#finder .pill').forEach(p=>p.onclick=()=>{
+  document.querySelectorAll('#finder .pill').forEach(q=>q.classList.toggle('on',q===p));
+  const k=p.dataset.r;
+  document.querySelectorAll('.fcard').forEach(c=>{c.classList.toggle('hit',c.dataset.k===k);c.classList.toggle('dim',c.dataset.k!==k)});
+  document.getElementById('match').innerHTML=`Try the <b>${names[k]}</b> family.`;
+  document.getElementById('fam').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body></html>

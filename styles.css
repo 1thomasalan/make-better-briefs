@@ -162,3 +162,41 @@ footer a{color:rgba(255,255,255,.75)}
 .cards.five{grid-template-columns:repeat(5,1fr)}
 @media (max-width:1000px){.cards.five{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){section{padding:64px 0}.cards.five{grid-template-columns:1fr}.hero-art .float{right:0;width:32%}}
+
+/* hero motion "Sky Drift" (2026-11-29): sample briefs drift in opposite directions through a source beam */
+.drift{position:relative;height:560px;perspective:1400px}
+.drift .stage{position:absolute;inset:-70px -30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotateX(14deg) rotateZ(-7deg)}
+.drift .col{overflow:hidden;height:100%}
+.drift .track{display:flex;flex-direction:column;gap:16px;animation:mbbUp 42s linear infinite;will-change:transform}
+.drift .col:nth-child(2) .track{animation-name:mbbDown;animation-duration:52s}
+.drift .col:nth-child(3) .track{animation-duration:36s}
+@keyframes mbbUp{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 8px))}}
+@keyframes mbbDown{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
+.drift .sheet{border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(8,8,30,.8);border:1px solid rgba(255,255,255,.5)}
+.drift .sheet img{width:100%;height:auto}
+.drift:hover .track{animation-play-state:paused}
+.drift::before,.drift::after{content:"";position:absolute;left:-80px;right:-80px;height:32%;z-index:3;pointer-events:none}
+.drift::before{top:-70px;background:linear-gradient(180deg,#22264b 15%,rgba(34,38,75,0))}
+.drift::after{bottom:-70px;background:linear-gradient(0deg,#6a4d6e 12%,rgba(106,77,110,0))}
+.drift .beam{position:absolute;left:-30px;right:-30px;top:54%;height:2px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent,var(--glow) 20%,#fff 50%,var(--glow) 80%,transparent);box-shadow:0 0 18px 4px rgba(246,220,192,.55),0 0 60px 14px rgba(239,185,143,.25);transform:rotate(-7deg);animation:mbbBreathe 3.2s ease-in-out infinite}
+.drift .beam::after{content:"";position:absolute;top:-1px;height:4px;width:22%;left:-22%;border-radius:4px;background:#fff;filter:blur(2px);animation:mbbSweep 3.2s ease-in-out infinite}
+@keyframes mbbBreathe{50%{opacity:.65}}
+@keyframes mbbSweep{to{left:100%}}
+.srcchips{position:absolute;right:-4px;top:54%;z-index:5;pointer-events:none}
+.srcchip{position:absolute;right:0;white-space:nowrap;font:500 12px var(--mono);color:var(--ink);background:rgba(255,255,255,.94);border-radius:999px;padding:6px 11px 6px 8px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 24px -10px #0009;opacity:0;animation:mbbRise 4.8s ease-out forwards}
+.srcchip i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--rose));display:grid;place-items:center;color:var(--night);font-style:normal;font-size:10px;font-weight:700}
+@keyframes mbbRise{0%{opacity:0;transform:translate(10px,-6px) scale(.9)}12%{opacity:1;transform:translate(0,-18px) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-30px,-120px)}}
+@media (prefers-reduced-motion:reduce){.drift .track,.drift .beam,.drift .beam::after{animation:none}.srcchips{display:none}}
+@media (max-width:900px){
+  .drift{height:400px;margin:8px -24px 0}
+  .drift .stage{inset:0 -60px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;transform:rotateZ(-5deg)}
+  .drift .col:nth-child(3){display:none}
+  .drift .track{flex-direction:row;width:max-content;animation-name:mbbLeft}
+  .drift .col:nth-child(2) .track{animation-name:mbbRight}
+  .drift .sheet{width:140px}
+  .drift::before,.drift::after{display:none}
+  .drift .beam{top:50%;transform:rotate(-5deg)}
+  .srcchips{right:40px;top:50%}
+}
+@keyframes mbbLeft{to{transform:translateX(calc(-50% - 8px))}}
+@keyframes mbbRight{from{transform:translateX(calc(-50% - 8px))}to{transform:translateX(0)}}
