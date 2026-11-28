@@ -75,6 +75,29 @@
 .cta-band p{color:rgba(255,255,255,.85);margin:0 0 24px}
 @media (max-width:980px){.fam,.board{grid-template-columns:repeat(2,1fr)}.promise{grid-template-columns:repeat(2,1fr)}.anat{grid-template-columns:1fr}.finder .lab{width:100%}}
 @media (max-width:560px){.fam,.board,.promise{grid-template-columns:1fr}}
+/* hero v2: fanned template deck */
+.thero .wrap.hgrid{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;padding:64px 24px 72px}
+.thero .finder{max-width:none;padding:18px 20px}
+.thero .finder .q{gap:8px}
+.thero .finder .lab{width:100%;margin-bottom:2px}
+.thero .pill{padding:7px 12px;font-size:13.5px}
+.deck{position:relative;height:520px}
+.deck .glow{position:absolute;left:50%;top:52%;width:520px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(246,220,192,.32),rgba(239,185,143,.12) 55%,transparent);pointer-events:none}
+.deck .sh{position:absolute;left:50%;top:50%;width:250px;margin:-162px 0 0 -125px;border-radius:9px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 30px 60px -24px rgba(8,8,30,.85),0 0 0 1px rgba(255,255,255,.4);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s,opacity .7s}
+.deck .sh img{display:block;width:100%;height:auto}
+.deck .sh.act{box-shadow:0 40px 80px -24px rgba(8,8,30,.9),0 0 0 2px var(--glow),0 0 40px rgba(246,220,192,.35)}
+.deck .tagc{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;white-space:nowrap;background:rgba(255,255,255,.96);color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 16px 36px -14px #000a;font-size:14px}
+.deck .tagc b{font-weight:600}
+.deck .tagc .for{color:var(--muted);font-size:13px}
+.deck .tagc .badge{position:static}
+.deck .chipf{position:absolute;z-index:31;font:500 12px var(--mono);color:var(--night);background:linear-gradient(135deg,var(--glow),var(--peach));border-radius:999px;padding:6px 11px;box-shadow:0 10px 24px -10px #0009;white-space:nowrap;opacity:0;transform:translateY(8px) scale(.94);transition:.45s}
+.deck .chipf.show{opacity:1;transform:none}
+.deck .dots{position:absolute;left:0;right:0;top:4px;display:flex;justify-content:center;gap:6px;z-index:30}
+.deck .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.deck .dots i.on{width:22px;border-radius:4px;background:var(--glow)}
+.seefam{display:inline-block;margin-top:12px;color:var(--glow);font-size:14px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.deck .sh,.deck .chipf{transition:none}}
+@media (max-width:980px){.thero .wrap.hgrid{grid-template-columns:1fr;gap:12px}.deck{height:420px;order:-1}.deck .sh{width:180px;margin:-116px 0 0 -90px}.deck .glow{width:380px;height:380px}.deck .chipf{display:none}}
 </style></head><body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="../../"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.5" width="16" height="19" rx="3" fill="#efb98f"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#141831" stroke-width="1.8" stroke-linecap="round"/></svg>Make Better Briefs</a>
@@ -82,16 +105,22 @@
   <button class="btn btn-primary btn-sm">Start free</button>
 </div></header>
 
-<section class="thero"><div class="stars"></div><div class="wrap">
-  <p class="crumb"><a href="../../">Home</a> &nbsp;›&nbsp; Templates</p>
-  <h1>Start from who's reading. <em>We'll pick the shape.</em></h1>
-  <p class="sub">Five template families, each built around one kind of reader and the one thing they need to do. Every one puts the bottom line first and a source under every fact.</p>
-  <div class="finder" id="finder">
-    <div class="q"><span class="lab">Who's reading?</span>
-      <button class="pill" data-r="executive">My boss or a board</button><button class="pill" data-r="team">My team</button><button class="pill" data-r="small-business">Customers or members</button><button class="pill" data-r="family">Family and friends</button><button class="pill" data-r="classroom">Students or trainees</button></div>
-    <div class="q"><span class="lab">They need to…</span>
-      <button class="pill" data-r="executive">Decide</button><button class="pill" data-r="team">Stay on track</button><button class="pill" data-r="small-business">Show up or sign up</button><button class="pill" data-r="family">Follow the steps</button><button class="pill" data-r="classroom">Learn a skill</button></div>
-    <p class="match" id="match">Tap one and the right family lights up.</p>
+<section class="thero"><div class="stars"></div><div class="wrap hgrid">
+  <div>
+    <p class="crumb"><a href="../../">Home</a> &nbsp;›&nbsp; Templates</p>
+    <h1>Start from who's reading. <em>We'll pick the shape.</em></h1>
+    <p class="sub">Five template families, each built for one kind of reader and the one thing they need to do. Every one-page brief puts the bottom line first and a source under every fact.</p>
+    <div class="finder" id="finder">
+      <div class="q"><span class="lab">Who's reading?</span>
+        <button class="pill" data-r="executive">My boss or a board</button><button class="pill" data-r="team">My team</button><button class="pill" data-r="small-business">Customers or members</button><button class="pill" data-r="family">Family and friends</button><button class="pill" data-r="classroom">Students or trainees</button></div>
+      <div class="q"><span class="lab">They need to…</span>
+        <button class="pill" data-r="executive">Decide</button><button class="pill" data-r="team">Stay on track</button><button class="pill" data-r="small-business">Show up or sign up</button><button class="pill" data-r="family">Follow the steps</button><button class="pill" data-r="classroom">Learn a skill</button></div>
+      <p class="match" id="match">Tap one and the right template comes forward.</p>
+    </div>
+  </div>
+  <div class="deck" id="deck" aria-label="Template samples">
+    <div class="glow"></div><div class="dots" id="dots"></div>
+    <div class="tagc" id="tagc"></div>
   </div>
 </div></section>
 
@@ -156,12 +185,29 @@ const F=[
  {k:"classroom",n:"Classroom",b:"pro",f:"For lessons that teach one skill well.",c:["Goals","Vocabulary chips","3-step check","Exit ticket"]}];
 document.getElementById('fam').innerHTML=F.map(x=>`<article class="fcard" data-k="${x.k}"><div class="pv"><span class="badge ${x.b}">${x.b.toUpperCase()}</span><img src="../../assets/samples/${x.k}-thumb.webp" alt="${x.n} sample brief"></div><div class="bd"><h3>${x.n}</h3><p class="for">${x.f}</p><div class="chips">${x.c.map(s=>`<span>${s}</span>`).join('')}</div></div></article>`).join('');
 const names=Object.fromEntries(F.map(x=>[x.k,x.n]));
+// hero deck
+const deck=document.getElementById('deck'),tagc=document.getElementById('tagc'),dots=document.getElementById('dots');
+const CP=[[2,16],[76,8],[0,66],[78,60]]; // chip spots (% left, % top)
+F.forEach((x,i)=>{const d=document.createElement('div');d.className='sh';d.dataset.i=i;d.innerHTML=`<img src="../../assets/samples/${x.k}-thumb.webp" alt="${x.n} sample brief">`;d.onclick=()=>{stop();show(i)};deck.appendChild(d);dots.insertAdjacentHTML('beforeend','<i></i>')});
+let cur=0,timer=null,narrow=()=>matchMedia('(max-width:980px)').matches;
+function show(a){cur=a;const sp=narrow()?58:84;
+  deck.querySelectorAll('.sh').forEach(el=>{let d=(+el.dataset.i-a+5)%5;if(d>2)d-=5;const ad=Math.abs(d);
+    el.style.transform=`translate(${d*sp}px,${ad*16-14}px) rotate(${d*7}deg) scale(${1-ad*.09})`;el.style.zIndex=20-ad;el.style.filter=ad?`brightness(${1-ad*.14}) saturate(.9)`:'none';el.classList.toggle('act',!ad)});
+  dots.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i===a));
+  const x=F[a];tagc.innerHTML=`<span class="badge ${x.b}">${x.b.toUpperCase()}</span><b>${x.n}</b><span class="for">${x.f.replace(/^For /,'for ')}</span>`;
+  deck.querySelectorAll('.chipf').forEach(c=>c.remove());
+  x.c.slice(0,4).forEach((t,j)=>{const c=document.createElement('span');c.className='chipf';c.textContent=t;c.style.left=CP[j][0]+'%';c.style.top=CP[j][1]+'%';deck.appendChild(c);setTimeout(()=>c.classList.add('show'),180+j*140)});
+}
+function stop(){clearInterval(timer);timer=null}
+show(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!document.hidden)show((cur+1)%5)},3400);deck.addEventListener('mouseenter',stop)}
+const idx=Object.fromEntries(F.map((x,i)=>[x.k,i]));
 document.querySelectorAll('#finder .pill').forEach(p=>p.onclick=()=>{
   document.querySelectorAll('#finder .pill').forEach(q=>q.classList.toggle('on',q===p));
-  const k=p.dataset.r;
+  const k=p.dataset.r;stop();show(idx[k]);
   document.querySelectorAll('.fcard').forEach(c=>{c.classList.toggle('hit',c.dataset.k===k);c.classList.toggle('dim',c.dataset.k!==k)});
-  document.getElementById('match').innerHTML=`Try the <b>${names[k]}</b> family.`;
-  document.getElementById('fam').scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('match').innerHTML=`Try the <b>${names[k]}</b> family. <a class="seefam" href="#fam">See it below ↓</a>`;
 });
+addEventListener('resize',()=>show(cur));
 </script>
 </body></html>
