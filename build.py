@@ -52,7 +52,7 @@ html=f'''<!doctype html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 16'%3E%3Crect x='.75' y='.75' width='11.5' height='14.5' rx='1.6' fill='%23141831'/%3E%3Crect x='3' y='3.2' width='7' height='1.7' rx='.6' fill='%23efb98f'/%3E%3Crect x='3' y='7' width='7' height='.9' fill='%239aa0c4'/%3E%3Crect x='3' y='9.4' width='5' height='.9' fill='%239aa0c4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261129c">
 </head>
 <body>
 <header class="nav"><div class="wrap">

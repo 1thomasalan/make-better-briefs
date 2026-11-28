@@ -164,9 +164,9 @@ footer a{color:rgba(255,255,255,.75)}
 @media (max-width:600px){section{padding:64px 0}.cards.five{grid-template-columns:1fr}.hero-art .float{right:0;width:32%}}
 
 /* hero motion "Sky Drift" (2026-11-29): sample briefs drift in opposite directions through a source beam */
-.drift{position:relative;height:560px;perspective:1400px}
+.drift{position:relative;height:560px}
 .drift .clip{position:absolute;inset:-90px -60px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 76%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 76%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
-.drift .stage{position:absolute;inset:20px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotateX(14deg) rotateZ(-7deg)}
+.drift .stage{position:absolute;inset:20px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotate(-7deg) scale(1.04)}
 .drift .col{overflow:hidden;height:100%}
 .drift .track{display:flex;flex-direction:column;gap:16px;animation:mbbUp 42s linear infinite;will-change:transform}
 .drift .col:nth-child(2) .track{animation-name:mbbDown;animation-duration:52s}
