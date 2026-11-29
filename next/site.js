@@ -123,3 +123,31 @@ window.mbbTrack = function (name) { try { if (window.fathom && typeof window.fat
   btn.hidden = false; set(false);
   btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
 })();
+// Theme: Light / Dark / System. The inline <head> script already applied it before first paint; this keeps the
+// switch, storage, other tabs and the device setting in step.
+(function () {
+  var d = document.documentElement, mq = matchMedia('(prefers-color-scheme: light)');
+  var COLOR = { light: '#f7f4f0', dark: '#141831' };
+  function pref() { var s; try { s = localStorage.getItem('mbb-theme'); } catch (e) {} return s === 'light' || s === 'dark' ? s : 'system'; }
+  function apply(p) {
+    var t = p === 'system' ? (mq.matches ? 'light' : 'dark') : p;
+    d.setAttribute('data-theme', t); d.setAttribute('data-theme-pref', p);
+    document.querySelectorAll('meta[name=theme-color]').forEach(function (m) {
+      if (!m.dataset.media) m.dataset.media = m.getAttribute('media') || '';
+      if (p === 'system') { m.content = /light/.test(m.dataset.media) ? COLOR.light : COLOR.dark; if (m.dataset.media) m.setAttribute('media', m.dataset.media); }
+      else { m.content = COLOR[t]; m.removeAttribute('media'); }
+    });
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeSet === p)); });
+  }
+  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.dataset.themeSet;
+      try { if (p === 'system') localStorage.removeItem('mbb-theme'); else localStorage.setItem('mbb-theme', p); } catch (e) {}
+      apply(p);
+    });
+  });
+  var onChange = function () { if (pref() === 'system') apply('system'); };
+  if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  addEventListener('storage', function (e) { if (e.key === 'mbb-theme') apply(pref()); });
+  apply(pref());
+})();
