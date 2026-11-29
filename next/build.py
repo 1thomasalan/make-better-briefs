@@ -88,6 +88,9 @@ SAMPLES = [
  ("year-in-review", "Year in Review · Team family", "pro", "2026 Year in Review",
   "An annual review for a team and its leaders: the year in numbers, wins by month, top three accomplishments, a goals scorecard, shout-outs and what's next.",
   "Team, people and numbers are sample data, labeled on the page as illustrative.", "2026-11-27", True),
+ ("creative-bio", "Creative Bio · Executive family", "pro", "Dorothea Lange, documentary photographer",
+  "A brief on a person: portrait, bottom line, a career timeline from 1895 to 1966, five signature photographs, how she worked, four numbers and where to see more. Reusable for any artist, creator, speaker or guest.",
+  "Sources: Library of Congress (LOC) catalog records and Farm Security Administration (FSA) collection rights page, Wikipedia, The Met, Oakland Museum of California. All photographs are U.S. government works in the public domain, via the LOC.", "2026-11-29", False),
 ]
 SAMPLE = {s[0]: s for s in SAMPLES}
 
@@ -242,7 +245,7 @@ STEPS4 = [("01", "Input", "Bring a topic", "A topic, a link or your notes."),
           ("04", "Share", "Export and send", "Download a PDF (PNG on Pro), ready to print or email.")]
 
 def status_board():
-    ready = ["Five template families, designed and tested on real topics", "Six sample briefs you can open as PDFs", "This website and the early-access list"]
+    ready = ["Five template families, designed and tested on real topics", "Seven sample briefs you can open as PDFs", "This website and the early-access list"]
     nxt = ["The brief maker: type a topic, get a sourced draft", "Editing every word before you export", "Choosing a template by who's reading"]
     later = ["Accounts and sign-in", "PNG export, your logo and colors", "Team brand kit and shared library", "Paid plans"]
     col = lambda cls, h, items, icn: f'<div class="stcol {cls}"><h3><span class="dotc {cls}"></span>{h}</h3><ul>{"".join(f"<li>{icn}<span>{x}</span></li>" for x in items)}</ul></div>'
@@ -324,7 +327,7 @@ def home():
 <section class="sec tint"><div class="wrap">
   <div class="head"><p class="eyebrow">Sample briefs</p><h2>What does a finished brief look like?</h2><p>Like these: real topics, real sources, a one-page brief each. Open any sample full size or as a PDF. The Executive template is planned for the Free plan; the others for Pro and Team.</p></div>
   <div class="gal">{sample_card("executive", R, A)}{sample_card("family", R, A)}{sample_card("year-in-review", R, A)}</div>
-  <a class="more" href="samples/">See all six samples {ARROW}</a>
+  <a class="more" href="samples/">See all seven samples {ARROW}</a>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -370,7 +373,7 @@ def home():
 
 FC = {"executive": "#5b4c8a", "team": "#2a64c9", "small-business": "#b5652f", "family": "#1e8559", "classroom": "#c2392f"}
 FN = {"executive": "Executive", "team": "Team", "small-business": "Small Business", "family": "Family", "classroom": "Classroom"}
-THUMB = {"Decision memo": "executive", "Weekly team status": "team", "Weather & closure plan": "small-business", "Step-by-step how-to": "family", "Skill lesson": "classroom", "Year in Review": "year-in-review"}
+THUMB = {"Decision memo": "executive", "Weekly team status": "team", "Weather & closure plan": "small-business", "Step-by-step how-to": "family", "Skill lesson": "classroom", "Year in Review": "year-in-review", "Creative Bio": "creative-bio"}
 def catalog_html(cat, R, A):
     out = []
     for i, f in enumerate(cat["fields"]):
@@ -459,16 +462,16 @@ def templates():
 def samples():
     R = "../"; A = R + ASSET_REL
     cards = "".join(sample_card(s[0], R, A) for s in SAMPLES)
-    body = phero(R, "Samples", "Sample briefs", "Six sample briefs. <em>Open any of them.</em>",
-                 "These are six finished one-page briefs made with our templates, one per template family plus a Year in Review. Four cover real topics with sources; two use sample team data, labeled on the page.") + f'''
+    body = phero(R, "Samples", "Sample briefs", "Seven sample briefs. <em>Open any of them.</em>",
+                 "These are seven finished one-page briefs made with our templates, one per template family plus a Year in Review and a Creative Bio. Five cover real topics with sources; two use sample team data, labeled on the page.") + f'''
 <section class="sec tint"><div class="wrap">
-  <div class="head"><h2>Which sample briefs can I open?</h2><p>All six, full size or as a PDF: Executive, Family, Team, Small Business, Classroom and Year in Review.</p></div>
+  <div class="head"><h2>Which sample briefs can I open?</h2><p>All seven, full size or as a PDF: Executive, Family, Team, Small Business, Classroom, Year in Review and Creative Bio.</p></div>
   <div class="gal">{cards}</div>
-  <p class="note">Samples dated as shown and checked against their sources on that date; facts can change after. Illustrations were generated for each template. Sample names and numbers are labeled on each page.</p>
+  <p class="note">Samples dated as shown and checked against their sources on that date; facts can change after. Illustrations were generated for each template, except Creative Bio, which uses public-domain Library of Congress photographs. Sample names and numbers are labeled on each page.</p>
 </div></section>
 {closing(R, "Want one of these for your own topic?", "The brief maker isn't open yet. Join early access and tell us what you'd brief first.")}'''
     return page("samples/", "Sample one-page briefs · Make Better Briefs",
-                "Six sample one-page briefs (Executive, Family, Team, Small Business, Classroom and Year in Review), each with its sources. View full size or download the PDF.", body,
+                "Seven sample one-page briefs (Executive, Family, Team, Small Business, Classroom, Year in Review and Creative Bio), each with its sources. View full size or download the PDF.", body,
                 crumbs=[("Samples", "samples/")],
                 ld=[{"@type": "ItemList", "name": "Sample one-page briefs", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "DigitalDocument", "name": H.unescape(x[3]), "encodingFormat": "application/pdf", "url": SITE + "assets/pdf/mbb-sample-" + x[0] + ".pdf", "dateModified": x[6], "description": x[4]}} for i, x in enumerate(SAMPLES)]}])
 
@@ -746,9 +749,11 @@ PAGES = [("index.html", home), ("templates/index.html", templates), ("samples/in
          ("early-access/thanks/index.html", thanks), ("privacy/index.html", privacy), ("terms/index.html", terms), ("404.html", notfound)]
 
 def llms_txt():
+    _cat = json.load(open(os.path.join(HERE, "data", "template-catalog.json")))
+    _nt = sum(len(f["t"]) for f in _cat["fields"]); _nf = len(_cat["fields"])
     pages = [("", "Home", "What Make Better Briefs is, what a one-page brief is, how it differs from a general chat assistant, status and planned pricing."),
-             ("templates/", "Templates", "The five template families (Executive, Team, Small Business, Family, Classroom) and 79 planned template ideas across 18 fields."),
-             ("samples/", "Sample briefs", "Six finished sample one-page briefs with sources, as images and PDFs."),
+             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom) and {_nt} template ideas across {_nf} fields, including the new Creative Bio."),
+             ("samples/", "Sample briefs", "Seven finished sample one-page briefs with sources, as images and PDFs."),
              ("how-it-works/", "How it works", "The five-step process (topic, sourced facts, template by reader, one-page brief, export) and what is built versus coming."),
              ("pricing/", "Planned pricing", "Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet."),
              ("faq/", "FAQ", "Early access, where facts come from, editing, plans, AI training and data use."),
