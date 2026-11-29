@@ -173,3 +173,18 @@
 @media (max-width:600px){.mockbar .hs{display:none}}
 .mb.ph{color:#5e6075}.mb.ph .bt{color:#4d5170}.mb.ph .asofb{background:#5e6075;color:#fff}.mb.ph .bl{background:#f7f4f0;border-left-color:#8a8c9c}.mb.ph .bl i{color:#5e6075}.mb.ph ul.f li::before{background:#8a8c9c}
 .guide summary{justify-content:flex-start;align-items:baseline}.guide summary::after{margin-left:auto}
+
+/* round 2 (2026-11-29): Sky Drift hero kept; annotated brief moved to its own band; feasibility notes */
+.chg.kept{color:var(--glow)}
+.pend{display:inline-flex;align-items:center;font:500 10.5px/1 var(--mono);letter-spacing:.06em;border:1px dashed #8a6d9e;color:#5a4170;background:#f6f1f9;border-radius:6px;padding:5px 7px;margin:0 0 14px;vertical-align:middle}
+.note .pend{margin:0 0 0 6px}
+.proofband{color:#fff;background:linear-gradient(180deg,var(--night) 0%,var(--dusk) 55%,var(--plum) 100%)}
+.proofband .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.proofband h2{color:#fff;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+.proofband .sub{font-size:17px;color:rgba(255,255,255,.84);margin:0;max-width:520px}
+.proofband .eyebrow{color:var(--glow)}
+.proofband .chg{background:rgba(255,255,255,.1);color:var(--glow)}
+.proofband .pend{background:rgba(255,255,255,.08);color:#f3e6f7;border-color:rgba(243,230,247,.6)}
+@media (max-width:900px){.proofband .wrap{grid-template-columns:1fr;gap:28px}}
+.mb .made{color:#626476}
+.driftpause{min-height:44px}
