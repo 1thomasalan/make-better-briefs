@@ -11,7 +11,7 @@ import json, os, sys, html as H
 DEPLOY_TARGET = (sys.argv[1] if len(sys.argv) > 1 else "github")
 assert DEPLOY_TARGET in ("github", "cloudflare"), "target must be github or cloudflare"
 PREVIEW = DEPLOY_TARGET == "github"
-BUILD_DATE = "2026-11-29"
+BUILD_DATE = "2026-11-30"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = HERE                       # where pages are written (deploy this folder as-is)
 SITE = "https://makebetterbriefs.com/"  # canonical, og:url, sitemap, JSON-LD and llms.txt always use the main domain
@@ -26,7 +26,7 @@ ASSET_REL = "assets/"                # sample images + PDFs live in next/assets/
 GSC_VERIFICATION = ""                # Google Search Console "HTML tag" content value, e.g. "abc123..." → <meta name="google-site-verification">
 FATHOM_SITE_ID = ""                  # Fathom Analytics Site ID, e.g. "ABCDEFGH". Empty = no analytics script on any page.
 
-V = "20261129v"                      # cache-buster for css/js
+V = "20261130a"                      # cache-buster for css/js
 
 # ---- Early-access form wiring: the ONLY place to change when beehiiv is ready -------------------------------
 # provider: "none" (preview: shows "not connected yet", sends nothing) | "relay" (POST JSON to FORM_ENDPOINT)
@@ -142,6 +142,9 @@ SAMPLES = [
  ("creative-bio", "Creative Bio · Executive family", "pro", "Dorothea Lange, documentary photographer",
   "A brief on a person: portrait, bottom line, a career timeline from 1895 to 1966, five signature photographs, how she worked, four numbers and where to see more. Reusable for any artist, creator, speaker or guest.",
   "Sources: Library of Congress (LOC) catalog records and Farm Security Administration (FSA) collection rights page, Wikipedia, The Met, Oakland Museum of California. All photographs are U.S. government works in the public domain, via the LOC.", "2026-11-29", False),
+ ("newsletter-story", "Newsletter Story Brief · Executive family", "pro", "The Workbench, Issue 07: Easy to find. Easy to trust.",
+  "A company newsletter turned into one connected story: the issue in 20 seconds, three figures, five big ideas with a For you line on each, the thread that links them, and one call to action. Reusable for any newsletter, digest or roundup.",
+  "Fictional sample: the company, logo, people, stories and figures are invented, labeled on the page. Images generated for this sample.", "2026-11-30", True),
 ]
 SAMPLE = {s[0]: s for s in SAMPLES}
 
@@ -257,7 +260,7 @@ def page(slug, title, desc, body, *, R=None, A=None, scripts="", body_attrs="", 
   </div>
   <div class="base"><span>Early access preview · built {BUILD_DATE} · Nothing is for sale yet; prices shown are planned.</span><span>© 2026 One to Better</span></div>
 </div></footer>
-<dialog class="lbox" id="lightbox" aria-label="Sample brief, full size"><button class="close" type="button" aria-label="Close">×</button><div class="lb"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1100" height="1423"></div><p class="lbcap"><span></span><a href="#" target="_blank" rel="noopener">Open the PDF</a></p></dialog>
+<dialog class="lbox" id="lightbox" aria-label="Sample brief, full size"><button class="close" type="button" aria-label="Close">×</button><div class="lb" tabindex="0" aria-label="Full-size sample, scrollable"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1100" height="1423"></div><p class="lbcap"><span></span><a href="#" target="_blank" rel="noopener">Open the PDF</a></p></dialog>
 <script src="{R}site.js?v={V}" defer></script>
 {scripts}
 </body>
@@ -516,7 +519,7 @@ def compare_section():
 </div></section>'''
 
 def roadmap(h2="What’s ready, and what comes next?", p="The templates and sample briefs are ready. The first version of the brief maker is next, then file upload and share links before any paid plan.", white=False, sid="status"):
-    cols = [("ready", "Ready now", CHECK, ["Five template families, tested on real topics", "Seven sample briefs you can open as PDFs", "This website and the early-access list"]),
+    cols = [("ready", "Ready now", CHECK, ["Five template families, tested on real topics", "Eight sample briefs you can open as PDFs", "This website and the early-access list"]),
             ("next", "First version", CLOCK, ["Brief maker with the Executive template", "Start from a topic, a link or pasted text", "Quote check, AS OF date and UNVERIFIED marks on every brief", "Edit every line, then export a PDF", "Still true? re-check"]),
             ("gate", "Before paid plans", CLOCK, ["Upload a PDF, Word or PowerPoint file", "Share a brief as a link", "Accounts and sign-in"]),
             ("later", "Later", DASH, ["All templates, including the BLUF memo", "PNG export, your logo and colors", "Team brand kit and shared library", "Paid plans"])]
@@ -561,7 +564,7 @@ def home():
 <section class="sec tint" id="samples"><div class="wrap">
   <div class="head"><p class="eyebrow">Sample briefs</p><h2>What does a finished brief look like?</h2><p>Like these: real topics, real sources, a one-page brief each, made with our templates. Open any sample full size or as a PDF.</p></div>
   <div class="gal snap" role="region" aria-label="Sample briefs, scroll sideways on small screens" tabindex="0">{sample_card("executive", R, A)}{sample_card("family", R, A)}{sample_card("year-in-review", R, A)}</div>
-  <a class="more" href="samples/">See all seven samples {ARROW}</a>
+  <a class="more" href="samples/">See all eight samples {ARROW}</a>
 </div></section>
 {roadmap(white=True)}
 
@@ -583,7 +586,7 @@ def home():
 
 FC = {"executive": "#5b4c8a", "team": "#2a64c9", "small-business": "#b5652f", "family": "#1e8559", "classroom": "#c2392f"}
 FN = {"executive": "Executive", "team": "Team", "small-business": "Small Business", "family": "Family", "classroom": "Classroom"}
-THUMB = {"Decision memo": "executive", "Weekly team status": "team", "Weather & closure plan": "small-business", "Step-by-step how-to": "family", "Skill lesson": "classroom", "Year in Review": "year-in-review", "Creative Bio": "creative-bio"}
+THUMB = {"Decision memo": "executive", "Weekly team status": "team", "Weather & closure plan": "small-business", "Step-by-step how-to": "family", "Skill lesson": "classroom", "Year in Review": "year-in-review", "Creative Bio": "creative-bio", "Newsletter Story Brief": "newsletter-story"}
 def catalog_html(cat, R, A):
     out = []
     for i, f in enumerate(cat["fields"]):
@@ -666,23 +669,23 @@ def templates():
 {closing(R, "Pick a family. Bring a topic.", "Join early access and tell us the first brief you'd make.")}
 <script type="application/json" id="families">{json.dumps(FAMILIES)}</script>'''
     return page("templates/", "Templates for one-page briefs · Make Better Briefs",
-                f"Five template families for five kinds of reader, plus {ntpl} template ideas across {nfields} fields. Every one-page brief puts the bottom line first and a source under every fact.",
+                f"Five template families for five kinds of reader, plus {ntpl} template ideas across {nfields} fields. Every one-page brief puts the bottom line first.",
                 body, scripts=f'<script src="{R}templates.js?v={V}" defer></script>', body_attrs=f' data-assets="{A}" data-samples="{R}samples/"', crumbs=[("Templates", "templates/")],
                 ld=[{"@type": "ItemList", "name": "Make Better Briefs template families", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["n"] + " template", "description": x["f"], "url": SITE + "samples/#" + x["k"]} for i, x in enumerate(FAMILIES)]}])
 
 def samples():
     R = "../"; A = R + ASSET_REL
     cards = "".join(sample_card(s[0], R, A) for s in SAMPLES)
-    body = phero(R, "Samples", "Sample briefs", "Seven sample briefs. <em>Open any of them.</em>",
-                 "These are seven finished one-page briefs made with our templates, one per template family plus a Year in Review and a Creative Bio. Five cover real topics with sources; two use sample team data, labeled on the page.") + f'''
+    body = phero(R, "Samples", "Sample briefs", "Eight sample briefs. <em>Open any of them.</em>",
+                 "These are eight finished one-page briefs made with our templates, one per template family plus a Year in Review, a Creative Bio and a Newsletter Story Brief. Five cover real topics with sources; three use sample or fictional data, labeled on the page.") + f'''
 <section class="sec tint"><div class="wrap">
-  <div class="head"><h2>Which sample briefs can I open?</h2><p>All seven, full size or as a PDF: Executive, Family, Team, Small Business, Classroom, Year in Review and Creative Bio.</p></div>
+  <div class="head"><h2>Which sample briefs can I open?</h2><p>All eight, full size or as a PDF: Executive, Family, Team, Small Business, Classroom, Year in Review, Creative Bio and Newsletter Story Brief.</p></div>
   <div class="gal">{cards}</div>
-  <p class="note">Samples dated as shown and checked against their sources on that date; facts can change after. Illustrations were generated for each template, except Creative Bio, which uses public-domain Library of Congress photographs. Sample names and numbers are labeled on each page.</p>
+  <p class="note">Samples dated as shown and checked against their sources on that date; facts can change after. Illustrations were generated for each template, except Creative Bio, which uses public-domain Library of Congress photographs. Sample names and numbers are labeled on each page; the Newsletter Story Brief&rsquo;s company, logo and people are fictional.</p>
 </div></section>
 {closing(R, "Want one of these for your own topic?", "The brief maker isn't open yet. Join early access and tell us what you'd brief first.")}'''
     return page("samples/", "Sample one-page briefs · Make Better Briefs",
-                "Seven sample one-page briefs (Executive, Family, Team, Small Business, Classroom, Year in Review and Creative Bio), each with its sources. View full size or download the PDF.", body,
+                "Eight sample one-page briefs, from an EU AI Act board memo to a newsletter story, each with its sources or labeled sample data. View full size or open the PDF.", body,
                 crumbs=[("Samples", "samples/")],
                 ld=[{"@type": "ItemList", "name": "Sample one-page briefs", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "DigitalDocument", "name": H.unescape(x[3]), "encodingFormat": "application/pdf", "url": SITE + "assets/pdf/mbb-sample-" + x[0] + ".pdf", "dateModified": x[6], "description": x[4]}} for i, x in enumerate(SAMPLES)]}])
 
@@ -968,8 +971,8 @@ def llms_txt():
     _cat = json.load(open(os.path.join(HERE, "data", "template-catalog.json")))
     _nt = sum(len(f["t"]) for f in _cat["fields"]); _nf = len(_cat["fields"])
     pages = [("", "Home", "What Make Better Briefs is, the proof printed on every brief (receipts, AS OF date, UNVERIFIED flags), the planned first-version screens, Still true?, how it compares with other AI one-page tools, the roadmap and planned pricing."),
-             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom), {_nt} template ideas across {_nf} fields including the new Creative Bio, and the planned BLUF memo template."),
-             ("samples/", "Sample briefs", "Seven finished sample one-page briefs with sources, as images and PDFs."),
+             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom), {_nt} template ideas across {_nf} fields including the new Newsletter Story Brief and Creative Bio, and the planned BLUF memo template."),
+             ("samples/", "Sample briefs", "Eight finished sample one-page briefs with sources, as images and PDFs."),
              ("how-it-works/", "How it works", "The planned five-step process (topic, facts with receipts, template by reader, one-page brief, export), the roadmap, and definitions of one-page brief, BLUF, receipt, AS OF date and UNVERIFIED flag."),
              ("pricing/", "Planned pricing", "Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet."),
              ("faq/", "FAQ", "Early access, where facts come from, editing, plans, AI training and data use."),

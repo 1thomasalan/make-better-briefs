@@ -311,10 +311,10 @@ main{display:block}
 @media (max-width:760px){.detail{grid-template-columns:1fr}}
 
 /* sample gallery page */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.gal .sample{grid-column:auto}
-@media (max-width:980px){.gal{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.gal{grid-template-columns:1fr}}
+.gal{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.gal>.sample{flex:0 1 calc((100% - 44px)/3);min-width:0}
+@media (max-width:980px){.gal>.sample{flex-basis:calc((100% - 22px)/2)}}
+@media (max-width:620px){.gal>.sample{flex-basis:100%}}
 .sample .thumb:focus-visible{outline-offset:-4px}
 .sample .act .btn{min-height:44px}
 .badge.sd{left:auto;right:14px;background:var(--night);color:var(--glow)}

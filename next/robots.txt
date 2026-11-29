@@ -1,4 +1,4 @@
-# Make Better Briefs · robots.txt (production-ready, 2026-11-29)
+# Make Better Briefs · robots.txt (production-ready, 2026-11-30)
 # Search and AI-search crawlers are welcome. Training-only crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended,
 # Applebot-Extended) are allowed by default; block them here if One to Better decides to opt out of model training.
 User-agent: *
