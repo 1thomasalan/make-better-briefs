@@ -26,7 +26,7 @@ ASSET_REL = "assets/"                # sample images + PDFs live in next/assets/
 GSC_VERIFICATION = ""                # Google Search Console "HTML tag" content value, e.g. "abc123..." → <meta name="google-site-verification">
 FATHOM_SITE_ID = ""                  # Fathom Analytics Site ID, e.g. "ABCDEFGH". Empty = no analytics script on any page.
 
-V = "20261129b"                      # cache-buster for css/js
+V = "20261129m"                      # cache-buster for css/js
 
 # ---- Early-access form wiring: the ONLY place to change when beehiiv is ready -------------------------------
 # provider: "none" (preview: shows "not connected yet", sends nothing) | "relay" (POST JSON to FORM_ENDPOINT)

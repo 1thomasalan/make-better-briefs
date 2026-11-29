@@ -215,6 +215,7 @@ main{display:block}
 .menu-btn svg{display:block}
 .mnav{background:var(--night);border-top:1px solid rgba(255,255,255,.08);padding:8px 24px 24px}
 .mnav[hidden]{display:none}
+.nav .mnav .wrap,.mnav .wrap{display:flex;flex-direction:column;align-items:stretch;height:auto;gap:0}
 .mnav a{display:flex;align-items:center;min-height:48px;color:#fff;text-decoration:none;font-size:17px;border-bottom:1px solid rgba(255,255,255,.08)}
 .mnav a[aria-current="page"]{color:var(--peach)}
 .mnav .btn{margin-top:18px;width:100%;border-bottom:0;color:var(--night)}
