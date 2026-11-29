@@ -26,7 +26,7 @@ ASSET_REL = "assets/"                # sample images + PDFs live in next/assets/
 GSC_VERIFICATION = ""                # Google Search Console "HTML tag" content value, e.g. "abc123..." → <meta name="google-site-verification">
 FATHOM_SITE_ID = ""                  # Fathom Analytics Site ID, e.g. "ABCDEFGH". Empty = no analytics script on any page.
 
-V = "20261129m"                      # cache-buster for css/js
+V = "20261129u"                      # cache-buster for css/js
 
 # ---- Early-access form wiring: the ONLY place to change when beehiiv is ready -------------------------------
 # provider: "none" (preview: shows "not connected yet", sends nothing) | "relay" (POST JSON to FORM_ENDPOINT)
@@ -66,7 +66,10 @@ I = {
  "chat": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
  "eye": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 }
-MARK = '<svg width="18" height="22" viewBox="0 0 13 16" aria-hidden="true"><rect x="0.75" y="0.75" width="11.5" height="14.5" rx="1.6" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="3" y="3.2" width="7" height="1.7" rx="0.6" fill="#efb98f"/><rect x="3" y="7" width="7" height="0.9" rx="0.4" fill="#9aa0c4"/><rect x="3" y="9.4" width="5" height="0.9" rx="0.4" fill="#9aa0c4"/></svg>'
+# Logo: concept D "Stacked lines" with the full name, chosen by Alan 2026-11-29. Source + favicons: work/brand/brand.py -> assets/brand/
+LOGO_RATIO = json.load(open(os.path.join(HERE, "assets", "brand", "meta.json")))["horizontal_ratio"]
+def logo(R, h=28, ground="dark"):
+    return f'<img class="logo" src="{R}assets/brand/mbb-logo-horizontal-{ground}.svg" alt="Make Better Briefs" width="{round(h*LOGO_RATIO)}" height="{h}">'
 
 # ---- sample briefs (facts and sources as published on each sample) ----
 SAMPLES = [
@@ -108,7 +111,7 @@ NAV = [("templates/", "Templates"), ("samples/", "Samples"), ("how-it-works/", "
 def li(x, ok=True): return f'<li class="{"" if ok else "no"}">{CHECK if ok else DASH}<span>{x}</span></li>'
 
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "One to Better", "url": SITE,
-       "logo": {"@type": "ImageObject", "url": SITE + "apple-touch-icon.png", "width": 180, "height": 180},
+       "logo": {"@type": "ImageObject", "url": SITE + "icon-512.png", "width": 512, "height": 512},
        "brand": {"@type": "Brand", "name": "Make Better Briefs"}}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "#website", "name": "Make Better Briefs", "url": SITE, "inLanguage": "en",
            "description": "A tool in early access for making one-page briefs with the bottom line up front and a source on every fact.",
@@ -170,8 +173,12 @@ def page(slug, title, desc, body, *, R=None, A=None, scripts="", body_attrs="", 
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{OG_IMAGE}">
 <meta name="theme-color" content="#141831">
+<link rel="icon" href="{R}favicon.ico" sizes="any">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{R}favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
+<link rel="manifest" href="{R}site.webmanifest">
 <link rel="preload" href="{R}fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}styles.css?v={V}">
 {f'<meta name="google-site-verification" content="{GSC_VERIFICATION}">' + chr(10) if GSC_VERIFICATION else ""}{f'<script src="https://cdn.usefathom.com/script.js" data-site="{FATHOM_SITE_ID}" defer></script>' + chr(10) if FATHOM_SITE_ID else ""}
@@ -179,7 +186,7 @@ def page(slug, title, desc, body, *, R=None, A=None, scripts="", body_attrs="", 
 <body data-page="{page_name(slug)}"{body_attrs}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="{R}">{MARK} Make Better Briefs</a>
+  <a class="brand" href="{R}">{logo(R)}<span class="sr"> home</span></a>
   <nav aria-label="Main"><ul>{navl}</ul></nav>
   <a class="btn btn-primary btn-sm nav-cta" href="{R}early-access/"{ea_cur}>Get early access</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -191,7 +198,7 @@ def page(slug, title, desc, body, *, R=None, A=None, scripts="", body_attrs="", 
 </main>
 <footer class="foot"><div class="wrap">
   <div class="top">
-    <div class="fb"><a class="brand" href="{R}">{MARK} Make Better Briefs</a><p>One-page briefs with the bottom line first and a source under every fact. A One to Better project.</p><a class="btn btn-primary btn-sm" href="{R}early-access/">Get early access</a></div>
+    <div class="fb"><a class="brand" href="{R}">{logo(R, 26)}<span class="sr"> home</span></a><p>One-page briefs with the bottom line first and a source under every fact. A One to Better project.</p><a class="btn btn-primary btn-sm" href="{R}early-access/">Get early access</a></div>
     <div><h2>Product</h2><ul><li><a href="{R}templates/">Templates</a></li><li><a href="{R}samples/">Sample briefs</a></li><li><a href="{R}how-it-works/">How it works</a></li><li><a href="{R}pricing/">Planned pricing</a></li></ul></div>
     <div><h2>About</h2><ul><li><a href="{R}about/">About</a></li><li><a href="{R}faq/">FAQ</a></li><li><a href="{R}early-access/">Early access</a></li></ul></div>
     <div><h2>Legal</h2><ul><li><a href="{R}privacy/">Privacy (draft)</a></li><li><a href="{R}terms/">Terms (draft)</a></li></ul></div>
@@ -244,20 +251,15 @@ STEPS4 = [("01", "Input", "Bring a topic", "A topic, a link or your notes."),
           ("03", "Brief", "Get a one-page brief", "The bottom line first, visuals instead of paragraphs, and a source on every fact."),
           ("04", "Share", "Export and send", "Download a PDF (PNG on Pro), ready to print or email.")]
 
-def status_board():
-    ready = ["Five template families, designed and tested on real topics", "Seven sample briefs you can open as PDFs", "This website and the early-access list"]
-    nxt = ["The brief maker: type a topic, get a sourced draft", "Editing every word before you export", "Choosing a template by who's reading"]
-    later = ["Accounts and sign-in", "PNG export, your logo and colors", "Team brand kit and shared library", "Paid plans"]
-    col = lambda cls, h, items, icn: f'<div class="stcol {cls}"><h3><span class="dotc {cls}"></span>{h}</h3><ul>{"".join(f"<li>{icn}<span>{x}</span></li>" for x in items)}</ul></div>'
-    return f'<span class="asof">Status as of {BUILD_DATE}</span><div class="status">{col("ready", "Ready now", ready, CHECK)}{col("next", "Next", nxt, CLOCK)}{col("later", "Later", later, DASH)}</div>'
-
 # ============================================================================================================
 AR2550 = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42124-AR_25-50-007-WEB-13.pdf"
 GLOSSARY = [
  ("One-page brief", "A single page that explains one topic for one reader: the main point first, then the few facts that support it, each with its source."),
  ("BLUF (bottom line up front)", f'Putting the main point at the very start. The U.S. Army’s correspondence rules name it one of two essential requirements of Army writing (<a href="{AR2550}" rel="noopener">AR 25-50, para. 1-38b</a>).'),
  ("Source footer", "A list at the bottom of the brief that links each fact to the page it came from."),
- ("Unverified flag", "A visible mark on any claim that couldn’t be checked against a source. Unchecked claims are flagged or left out."),
+ ("Receipt", "What each fact shows: the quote, the link to the page it came from, and the date we checked that the quoted words are on that page."),
+ ("AS OF date", "The date printed at the top of a brief: what the sources said when the brief was built."),
+ ("UNVERIFIED flag", "A visible mark on any claim we can’t match to a source, so it is never stated as fact."),
 ]
 def glossary_ld():
     import re
@@ -266,14 +268,214 @@ def glossary_ld():
 def glossary_html():
     return '<dl class="gloss">' + "".join(f'<div><dt>{n}</dt><dd>{d}</dd></div>' for n, d in GLOSSARY) + '</dl>'
 
-def compare_html():
-    rows = [("What you get", "Text, shaped by your prompts", "A designed one-page brief, ready to send"),
-            ("Sources", "Depends on the tool and the prompt; you check them", "A source on every fact, listed in a footer; unchecked claims flagged"),
-            ("Layout", "You format it yourself", "A template picked by who's reading: timelines, steps, options"),
-            ("Length", "Varies with the answer", "Always a one-page brief"),
-            ("Dates", "Often relative or missing", "Real dates, plus the date it was true as of")]
-    body = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
-    return f'<div class="compare"><table><caption class="sr">General chat assistant compared with Make Better Briefs</caption><thead><tr><th scope="col"><span class="sr">Aspect</span></th><th scope="col">General chat assistant</th><th scope="col">Make Better Briefs (planned)</th></tr></thead><tbody>{body}</tbody></table></div>'
+# ============================================================================================================
+# Upgrade sections (approved by Alan 2026-11-29, from the /mocks/upgrade/ mock). Proof wording follows
+# work/research/2026-11-29 MBB proof feasibility.md: we check that quoted words are on the cited page; we never claim a fact is true.
+# Every comparison cell traces to work/competitors/2026-11-29 MBB competitor notes.md (competitors not named).
+WARN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>'
+REFRESH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>'
+I.update({
+ "link": I["src"],
+ "paste": '<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/>',
+ "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/>',
+})
+ASOF_SAMPLE = "2026-11-25"
+PROOF_CAVEAT = "A source link shows where a fact came from. It doesn’t prove the source is right. That’s why we show you the quote."
+
+def made_with(R):
+    return f'<img class="madew" src="{R}assets/brand/mbb-made-with-light.svg" alt="Made with Make Better Briefs" width="110" height="12">'
+
+def mini_brief(R, pins=True, edit=False, asof=ASOF_SAMPLE, label=True):
+    p = lambda n, style: f'<span class="pinn" style="{style}" aria-hidden="true">{n}</span>' if pins else ''
+    fact2 = ('<li><span class="editing">High-risk rules now apply from Dec 2, 2027<span class="caret"></span></span><sup>2</sup></li>' if edit
+             else '<li><span>High-risk rules (hiring, credit, education) now apply from Dec 2, 2027.<sup>2</sup></span></li>')
+    aria = (' role="img" aria-label="Illustration of an Executive one-page brief: an AS OF date at the top, one claim marked UNVERIFIED, and a sources footer that shows the quote, link and date checked for each fact"'
+            if label else ' aria-hidden="true"')
+    return f'''<div class="mb"{aria}>
+  {p(1, "top:-10px;right:-10px")}
+  <div class="mh"><span>Executive brief · 90-second read</span><span class="asofb">As of {asof}</span></div>
+  <p class="bt">EU AI Act: what the new timeline means</p>
+  <div class="bl"><i>Bottom line</i><b>The AI Act is already enforceable</b>, including for non-EU firms whose AI is used in the EU.</div>
+  <ul class="f">
+    <li><span>Fines for banned AI practices reach €35M or 7% of worldwide turnover.<sup>1</sup></span></li>
+    {fact2}
+    <li style="position:relative"><span>Our main chatbot vendor says it already labels AI replies. <span class="unv">Unverified</span></span>{p(2, "right:-30px;top:-4px")}</li>
+  </ul>
+  <div class="sf" style="position:relative">{p(3, "left:-30px;top:2px")}<b>Sources</b>¹ “administrative fines of up to EUR 35 000 000” · ai-act-service-desk.ec.europa.eu (Art. 99) · checked {asof}<br>² eur-lex.europa.eu (Reg. 2026/1744) · checked {asof}</div>
+  <div class="made">{made_with(R)}<span>Executive · Free plan</span></div>
+</div>'''
+
+def proof_section():
+    return f'''<section class="sec" id="proof"><div class="wrap">
+  <div class="head"><p class="eyebrow">Proof on the page</p><h2>What makes a brief safe to forward?</h2><p>Proof that travels with it. Every brief will print its proof on the page itself, so it survives printing, forwarding and screenshots, and your reader never needs an account to check it.</p></div>
+  <div class="proofc">
+    <article class="card"><div class="vis"><div class="sfx"><b>Sources</b>¹ “administrative fines of up to EUR 35 000 000” · ai-act-service-desk.ec.europa.eu · checked {ASOF_SAMPLE}</div></div><h3>A receipt for every fact</h3><p>Every fact links to the page it came from, and we check that the quoted words are on that page. Each fact shows its receipt: the quote, the link and the date we checked.</p><span class="stat">Sources footer: in every sample today · Quote check: planned</span></article>
+    <article class="card"><div class="vis"><span class="asofb big">As of {ASOF_SAMPLE}</span></div><h3>An AS OF date</h3><p>AS OF [date]: what the sources said when we built your brief, so an old brief never passes for a fresh one.</p><span class="stat pl">Planned · first version</span></article>
+    <article class="card"><div class="vis"><span class="vtxt">Vendor says replies are labeled. <span class="unv">Unverified</span></span></div><h3>An UNVERIFIED flag</h3><p>Anything we can’t match to a source is marked UNVERIFIED, not stated as fact.</p><span class="stat pl">Planned · first version</span></article>
+  </div>
+  <p class="caveat">{INFO}<span>{PROOF_CAVEAT}</span></p>
+</div></section>'''
+
+def proof_up_close(R):
+    return f'''<section class="sec proofband" id="proof-up-close"><div class="wrap">
+  <div>
+    <p class="eyebrow">Proof up close</p>
+    <h2>What does the proof look like on a brief?</h2>
+    <p class="sub">The plan: bring a topic, a link or your own text, and Make Better Briefs turns it into a one-page brief with the bottom line up front. The proof prints on the page: a receipt for each fact, the date the sources were read, and a flag on anything we couldn’t match.</p>
+  </div>
+  <div class="anatx">
+    {mini_brief(R)}
+    <ol class="callouts" aria-label="What the numbers on the brief point to">
+      <li><b><span class="pinn" aria-hidden="true">1</span>AS OF date</b>What the sources said when the brief was built.</li>
+      <li><b><span class="pinn" aria-hidden="true">2</span>UNVERIFIED flag</b>No match to a source, so it isn’t stated as fact.</li>
+      <li><b><span class="pinn" aria-hidden="true">3</span>Receipts</b>The quote, the link and the date we checked.</li>
+    </ol>
+    <p class="illus">Illustration based on the Executive sample brief.</p>
+  </div>
+</div></section>'''
+
+def inputs_section(tight=False):
+    cards = [("search", "A topic", "We search the web and cite the pages we use, with the quote for each fact.", ""),
+             ("link", "A link", "A public article, report or page, cited back to the page itself.", ""),
+             ("paste", "Pasted text", "Your notes or a long email, with each fact traced to a line of your text.", ""),
+             ("file", "A file", "PDF, Word or PowerPoint upload, before any paid plan.", "Planned")]
+    ch = "".join(f'<article class="card{" planned-c" if t else ""}">{f"<span class=tagp>{t}</span>" if t else ""}{ic(I[k])}<h3>{h}</h3><p>{d}</p></article>' for k, h, d, t in cards)
+    return f'''<section class="sec{" tight" if tight else ""}" id="inputs"><div class="wrap">
+  <div class="head"><span class="planned">Planned · first version</span><h2>What can I start a brief from?</h2><p>A topic, a link or text you paste in. File upload is planned before any paid plan.</p></div>
+  <div class="inputs">{ch}</div>
+</div></section>'''
+
+def _tab(i, label, sel):
+    return f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if sel else "false"}" tabindex="{0 if sel else -1}"><span class="n">0{i}</span>{label}</button>'
+
+def app_section(R):
+    return f'''<section class="sec" id="app"><div class="wrap">
+  <div class="head"><span class="planned">Planned · design screens</span><h2>What will the first version look like?</h2><p>A deliberately narrow first version: the Executive template, four steps, and the proof built in from day one. These are design screens, not a working app.</p></div>
+  <div class="appwrap">
+    <div class="tabs" role="tablist" aria-label="First-version screens">{_tab(1, "Start", True)}{_tab(2, "Draft", False)}{_tab(3, "Edit", False)}{_tab(4, "Export", False)}</div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>makebetterbriefs.com/new</span></div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+        <div class="side">
+          <h3>Start a brief</h3><p class="hint">Pick what you’re starting from and who will read it.</p>
+          <div class="seg" aria-hidden="true"><span class="on">Topic</span><span>Link</span><span>Paste text</span></div>
+          <div class="fld"><span class="lab">Topic</span><div class="in">EU AI Act timeline after the July 2026 AI Omnibus</div></div>
+          <div class="fld"><span class="lab">Who’s reading</span><div class="in sel">Executive committee <span aria-hidden="true">▾</span></div></div>
+          <div class="fld"><span class="lab">Template</span><div class="in sel">Executive · Free <span aria-hidden="true">▾</span></div></div>
+          <div class="upl">{svg(I["file"], 18)} Upload a PDF, Word or PowerPoint file · planned</div>
+          <div class="acts"><span class="fake pri">Draft my brief {ARROW}</span></div>
+        </div>
+        <div class="pstage ph-stage"><div class="mb ph" aria-hidden="true"><div class="mh"><span>Executive brief</span><span class="asofb">As of —</span></div><p class="bt">Your brief appears here</p><div class="bl"><i>Bottom line</i>The main point, first.</div><ul class="f"><li><span>Three to six facts, each with its receipt.</span></li><li><span>Anything we can’t match is marked UNVERIFIED.</span></li></ul><div class="sf"><b>Sources</b>Listed here, numbered.</div></div></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+        <div class="side">
+          <h3>Your draft is ready</h3><p class="hint">Before a fact reaches the page, we check that its quoted words are on the page it cites.</p>
+          <ul class="prog">
+            <li class="ok">{CHECK}<span><b>4 sources</b> read: EU AI Act Service Desk, EUR-Lex, Council of the EU, European Commission</span></li>
+            <li class="ok">{CHECK}<span>Each fact’s quote found on its source page</span></li>
+            <li class="warn">{WARN}<span><b>1 claim</b> couldn’t be matched to a source, so it’s marked UNVERIFIED</span></li>
+            <li class="ok">{svg(I["date"], 16)}<span>Stamped <b>AS OF {ASOF_SAMPLE}</b></span></li>
+          </ul>
+          <div class="acts"><span class="fake pri">Review and edit {ARROW}</span></div>
+        </div>
+        <div class="pstage">{mini_brief(R, pins=False, label=False)}</div>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+        <div class="side">
+          <h3>Edit any line</h3><p class="hint">Click a line to rewrite it. Its source stays attached.</p>
+          <div class="edbox"><span class="k">Fact 2 · source</span><span>eur-lex.europa.eu · Reg. 2026/1744</span><div class="row"><span class="mini">Change source</span><span class="mini">Remove fact</span></div></div>
+          <div class="edbox"><span class="k">Unverified claim</span><span>“Our main chatbot vendor says it already labels AI replies.”</span><div class="row"><span class="mini">Add a source</span><span class="mini">Keep it marked</span><span class="mini">Remove</span></div></div>
+          <div class="acts"><span class="fake pri">Looks right {ARROW}</span></div>
+        </div>
+        <div class="pstage">{mini_brief(R, pins=False, edit=True, label=False)}</div>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+        <div class="side">
+          <h3>Export, then re-check later</h3><p class="hint">The receipts, the AS OF date and any UNVERIFIED marks print with the PDF.</p>
+          <div class="acts" style="margin-top:0"><span class="fake pri">Download PDF</span><span class="fake alt">{REFRESH} Still true?</span></div>
+          <div class="acts" style="margin-top:0"><span class="fake dis">Share as a link · planned</span><span class="fake dis">PNG · Pro</span></div>
+          <p class="hint">Still true? re-checks every source and tells you what changed. It checks whether each source still says what your brief quotes, not whether the world has changed.</p>
+        </div>
+        <div class="pstage"><span class="stamp">Re-checked · as of 2026-12-20</span>{mini_brief(R, pins=False, asof="2026-12-20", label=False)}</div>
+      </div>
+    </div>
+    <p class="cap">Design screens, not a working app. Topic and sources come from the Executive sample brief; the re-check date and the vendor claim are illustrative.</p>
+  </div>
+</div></section>'''
+
+def still_true():
+    rows = [("ok", "ai-act-service-desk.ec.europa.eu", "Quote still there"), ("chgd", "eur-lex.europa.eu", "Quote changed · review fact 2"),
+            ("ok", "consilium.europa.eu", "Quote still there"), ("ok", "digital-strategy.ec.europa.eu", "Quote still there")]
+    lis = "".join(f'<li class="{c}"><span class="{"warn" if c != "ok" else "ok"}">{WARN if c != "ok" else CHECK}</span><code>{d}</code><em>{t}</em></li>' for c, d, t in rows)
+    return f'''<section class="sec white" id="still-true"><div class="wrap stt">
+  <div class="head" style="margin:0"><span class="planned">Planned · first version</span><h2>How do I know a brief is still true next month?</h2><p>Press <b>Still true?</b> It re-checks every source and tells you what changed: whether each page still says what your brief quotes, and what’s gone. Then it stamps a new AS OF date.</p>
+  <p class="note" style="margin-top:14px">It checks the sources, not the world: it can’t know about a change no source has published yet. Pages behind a login or a paywall can’t be checked and are marked that way.</p></div>
+  <div class="recheck" role="img" aria-label="Illustration of a Still true re-check: three quotes still on their pages, one changed and marked for review, and a new AS OF date">
+    <div class="top"><span class="fake alt">{REFRESH} Still true?</span><span class="stamps"><span class="old">As of {ASOF_SAMPLE}</span>→<span class="new">As of 2026-12-20</span></span></div>
+    <ul class="srcl">{lis}</ul>
+    <p class="rc-note">Illustration. Dates and results are examples.</p>
+  </div>
+</div></section>'''
+
+def memo_section():
+    return f'''<section class="sec" id="bluf-memo"><div class="wrap memo">
+  <div class="memo-sheet" role="img" aria-label="Illustration of a planned BLUF memo template: memorandum header, a highlighted bottom line, background, discussion, recommendation and a sources footer">
+    <span class="memo-tag">Planned template</span>
+    <div class="ln"><span>MEMORANDUM FOR</span><span>Director of Operations</span></div>
+    <div class="ln"><span>FROM</span><span>Communications Office</span></div>
+    <div class="ln"><span>SUBJECT</span><span>Moving the quarterly town hall online</span></div>
+    <hr>
+    <p class="bluf"><b>1. BLUF.</b> Recommend holding the next town hall online so shift workers can join. Decision needed by [date].</p>
+    <p><b>2. Background.</b> Two or three sourced facts, each numbered to the footer.</p>
+    <p><b>3. Discussion.</b> Options with cost and risk, one line each.</p>
+    <p><b>4. Recommendation.</b> The action, the owner and the date.</p>
+    <div class="sf">SOURCES ¹ … ² … · AS OF [date] · Made with Make Better Briefs</div>
+  </div>
+  <div>
+    <div class="head" style="margin:0"><span class="planned">Planned template</span><h2>Is there a template for BLUF memos?</h2><p>Planned: a BLUF memo template that opens with the bottom line, then background, discussion and a recommendation, on a one-page brief with a receipt for every fact.</p></div>
+    <ul class="why">
+      <li>BLUF (bottom line up front) is one of two essential requirements of Army writing in the Army’s correspondence rules, <a href="{AR2550}" rel="noopener">AR 25-50, para. 1-38b</a>.</li>
+      <li>Built for staff officers, civilian staff and contractors who brief up the chain.</li>
+      <li>Follows the BLUF idea; it isn’t an official form and doesn’t replace your organization’s formatting rules.</li>
+    </ul>
+  </div>
+</div></section>'''
+
+def compare_section():
+    rows = [("Sources printed on the page", '<span class="y">Yes</span>, a footer on every brief', "2 of 3 showed no sources; 1 shows them in its app, on hover"),
+            ("Claims with no source", '<span class="y">Marked UNVERIFIED</span>, not stated as fact', "1 of 3 says it drops claims it can’t source; none mark them"),
+            ("Upload a PDF, Word or PowerPoint file", '<span class="p">Later</span>, before paid plans', "All 3"),
+            ("Share as a link", '<span class="p">Later</span>, before paid plans', "All 3"),
+            ("Free plan", '<span class="y">Yes</span>, no card needed', "2 of 3 have a free plan; 1 starts with a 7-day trial that asks for a card"),
+            ("Lowest paid plan, billed monthly", "$8 a month", "$12 to $19 a month"),
+            ("AS OF date on the brief", '<span class="y">Yes</span>', "None seen"),
+            ("Re-check later", '<span class="y">Yes</span>: Still true?', "None seen"),
+            ("Start from a topic, with web sources cited", '<span class="y">Yes</span>', "All 3 take a topic or prompt; none said it cites web sources"),
+            ("BLUF memo template", '<span class="p">Later</span>', "None seen")]
+    body = "".join(f'<tr{" class=cmx" if i >= 6 else ""}><th scope="row">{a}</th><td class="us" data-l="Make Better Briefs">{b}</td><td data-l="Other AI tools (3)">{c}</td></tr>' for i, (a, b, c) in enumerate(rows))
+    return f'''<section class="sec white" id="compare"><div class="wrap">
+  <div class="head"><p class="eyebrow">How it compares</p><h2>How does Make Better Briefs compare with other AI one-page tools?</h2><p>It prints its proof on the page and plans to be the lowest-priced paid option. It’s also behind on a few things, and the table says so.</p></div>
+  <div class="compare cmp"><table>
+    <caption class="sr">Make Better Briefs (planned first version) compared with three AI one-page document tools reviewed on 2026-11-29</caption>
+    <thead><tr><th scope="col">What you get</th><th scope="col" class="us">Make Better Briefs (planned first version)</th><th scope="col">Typical AI one-page tools*</th></tr></thead>
+    <tbody>{body}</tbody></table></div>
+  <button class="btn btn-line btn-sm cmpmore" type="button" aria-expanded="false" hidden>Show 4 more rows</button>
+  <p class="note">*Three AI tools that make one-page documents, checked on their public product and pricing pages on 2026-11-29. “None seen” means we didn’t find it on those pages, not that it can’t exist. Make Better Briefs is in early access: “Yes” means planned for the first version, “Later” means planned after it, and prices are planned.</p>
+</div></section>'''
+
+def roadmap(h2="What’s ready, and what comes next?", p="The templates and sample briefs are ready. The first version of the brief maker is next, then file upload and share links before any paid plan.", white=False, sid="status"):
+    cols = [("ready", "Ready now", CHECK, ["Five template families, tested on real topics", "Seven sample briefs you can open as PDFs", "This website and the early-access list"]),
+            ("next", "First version", CLOCK, ["Brief maker with the Executive template", "Start from a topic, a link or pasted text", "Quote check, AS OF date and UNVERIFIED marks on every brief", "Edit every line, then export a PDF", "Still true? re-check"]),
+            ("gate", "Before paid plans", CLOCK, ["Upload a PDF, Word or PowerPoint file", "Share a brief as a link", "Accounts and sign-in"]),
+            ("later", "Later", DASH, ["All templates, including the BLUF memo", "PNG export, your logo and colors", "Team brand kit and shared library", "Paid plans"])]
+    ch = "".join(f'<details class="stcol {c}" open><summary><h3><span class="dotc {c}"></span>{h}<small>{len(items)}</small></h3></summary><ul>{"".join(f"<li>{icn}<span>{x}</span></li>" for x in items)}</ul></details>' for c, h, icn, items in cols)
+    return f'''<section class="sec{" white" if white else ""}" id="{sid}"><div class="wrap">
+  <div class="head"><p class="eyebrow">Where it stands</p><h2>{h2}</h2><p>{p}</p></div>
+  <span class="asof">Status as of {BUILD_DATE}</span>
+  <div class="status four">{ch}</div>
+</div></section>'''
+
+NOCARD = f'<span class="nocard">{CHECK} No card needed</span>'
 
 def home():
     R, A = "", ASSET_REL
@@ -282,18 +484,12 @@ def home():
         sheets = "".join(f'<div class="sheet"><img src="{A}samples/{k}-thumb.webp" alt="" width="560" height="724" decoding="async"></div>' for k in seq)
         return f'<div class="col"><div class="track">{sheets}{sheets}</div></div>'
     cols = track(order[:5]) + track(["year-in-review", "classroom", "executive", "small-business", "family"]) + track(["team", "small-business", "family", "year-in-review", "executive"])
-    steps = "".join(f'<div class="step"><div class="n">{n}</div><div class="tag">{tg}</div><h3>{h}</h3><p>{p}</p></div>' for n, tg, h, p in STEPS4)
-    feats = [("bluf", "Bottom line up front", "The answer and the ask, before any detail."), ("src", "A source on every fact", "Listed in a sources footer you can click."),
-             ("vis", "Visual-first layouts", "Timelines, meters and steps, not walls of text."),
-             ("date", "Clear dates", "Real dates, never “last Tuesday”."), ("page", "One-page brief, by design", "Letter size, never a second sheet."),
-             ("flag", "Flags the unverified", "Anything that couldn’t be checked is marked or left out.")]
-    fcards = "".join(f'<div class="card">{ic(I[k])}<h3>{h}</h3><p>{p}</p></div>' for k, h, p in feats)
     body = f'''<section class="hero"><div class="stars"></div><div class="wrap">
   <div>
     <p class="eyebrow">Early access · by One to Better</p>
     <h1>One-page brief. <em>Every fact sourced.</em> Ready to share.</h1>
-    <p class="sub">Make Better Briefs is a tool, now in early access, that turns a topic, a link or your notes into a clear, visual one-page brief, with the bottom line up front and a source on every fact.</p>
-    <div class="cta"><a class="btn btn-primary" href="early-access/">Get early access</a><a class="btn btn-ghost" href="samples/">See sample briefs</a></div>
+    <p class="sub">Make Better Briefs is a tool, now in early access, that will turn a topic, a link or your notes into a clear, visual one-page brief, with the bottom line up front and a source on every fact.</p>
+    <div class="cta"><a class="btn btn-primary" href="early-access/">Get early access</a><a class="btn btn-ghost" href="#proof-up-close">See how the proof works</a></div>
     <p class="fine">Nothing to buy yet. Early access is free; unsubscribe anytime.</p>
   </div>
   <div class="drift" aria-hidden="true">
@@ -303,72 +499,34 @@ def home():
   </div>
   <button class="driftpause" id="driftpause" type="button" aria-pressed="false">Pause motion</button>
 </div></section>
+{proof_section()}
+{proof_up_close(R)}
+{inputs_section()}
+{app_section(R)}
+{still_true()}
+{compare_section()}
 
-<section class="sec" id="what"><div class="wrap two top">
-  <div class="head" style="margin:0"><p class="eyebrow">Definitions</p><h2>What is a one-page brief?</h2><p>A one-page brief explains one topic for one reader on a single page: the main point first, then the few facts that support it, each with its source. Here are the terms we use.</p></div>
-  {glossary_html()}
-</div></section>
-
-<section class="sec tight"><div class="wrap">
-  <div class="head"><p class="eyebrow">The problem</p><h2>Why do most summaries fail?</h2><p>Most information is too long, too vague or too hard to trust to pass on.</p></div>
-  <div class="cards">
-    <div class="card">{ic(I["long"])}<h3>Too long to read</h3><p>Reports, threads and videos bury the point.</p></div>
-    <div class="card">{ic(I["trust"])}<h3>Hard to trust</h3><p>AI (artificial intelligence) summaries often skip the sources.</p></div>
-    <div class="card">{ic(I["ugly"])}<h3>Awkward to share</h3><p>Copy-pasted notes rarely look ready to send.</p></div>
-  </div>
-</div></section>
-
-<section class="sec tight"><div class="wrap">
-  <div class="head"><p class="eyebrow">How it will work</p><h2>How will Make Better Briefs work?</h2><p>You bring a topic, pick who's reading, and get a sourced one-page brief to export. The brief maker is being built; the samples show the finished result today.</p></div>
-  <div class="steps">{steps}</div>
-  <a class="more" href="how-it-works/">How it works, and what's built so far {ARROW}</a>
-</div></section>
-
-<section class="sec tint"><div class="wrap">
-  <div class="head"><p class="eyebrow">Sample briefs</p><h2>What does a finished brief look like?</h2><p>Like these: real topics, real sources, a one-page brief each. Open any sample full size or as a PDF. The Executive template is planned for the Free plan; the others for Pro and Team.</p></div>
-  <div class="gal">{sample_card("executive", R, A)}{sample_card("family", R, A)}{sample_card("year-in-review", R, A)}</div>
+<section class="sec tint" id="samples"><div class="wrap">
+  <div class="head"><p class="eyebrow">Sample briefs</p><h2>What does a finished brief look like?</h2><p>Like these: real topics, real sources, a one-page brief each, made with our templates. Open any sample full size or as a PDF.</p></div>
+  <div class="gal snap" role="region" aria-label="Sample briefs, scroll sideways on small screens" tabindex="0">{sample_card("executive", R, A)}{sample_card("family", R, A)}{sample_card("year-in-review", R, A)}</div>
   <a class="more" href="samples/">See all seven samples {ARROW}</a>
 </div></section>
+{roadmap(white=True)}
 
-<section class="sec"><div class="wrap">
-  <div class="head"><p class="eyebrow">Built into every template</p><h2>What does every brief include?</h2><p>Six things, on every template, whatever the topic.</p></div>
-  <div class="cards six">{fcards}</div>
-</div></section>
-
-<section class="sec white"><div class="wrap">
-  <div class="head"><p class="eyebrow">Compared</p><h2>How is it different from ChatGPT?</h2><p>ChatGPT, Claude and Gemini are general assistants that can write a summary when you ask. Make Better Briefs will use AI too, but for one job only: a designed, sourced one-page brief, without writing a prompt or laying out the page yourself.</p></div>
-  {compare_html()}
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="head"><p class="eyebrow">Who it’s for</p><h2>Who is it for?</h2><p>Anyone who has to explain something in a one-page brief.</p></div>
-  <div class="cards five">
-    <div class="card"><h3>Managers</h3><p>Briefing their boss or a board.</p></div>
-    <div class="card"><h3>Teachers and students</h3><p>Lessons, reading and research, made clear.</p></div>
-    <div class="card"><h3>Small business owners</h3><p>Notices, plans and updates people act on.</p></div>
-    <div class="card"><h3>Families</h3><p>Sorting out a big decision: benefits, a move, a medical plan.</p></div>
-    <div class="card"><h3>Creators</h3><p>Turning research into something shareable.</p></div>
-  </div>
-</div></section>
-
-<section class="sec white"><div class="wrap">
-  <div class="head"><p class="eyebrow">Where it stands</p><h2>Can I use it today?</h2><p>Not yet. The templates and sample briefs are ready; the self-serve brief maker is next. Here's the honest status.</p></div>
-  {status_board()}
-</div></section>
-
-<section class="sec" style="background:#efeaf2"><div class="wrap">
-  <div class="head"><span class="planned">Planned launch pricing · not on sale</span><h2>How much will it cost?</h2><p>Free to start, with paid plans planned at $8 a month for Pro and $24 a month for Team. Nothing is for sale yet.</p></div>
+<section class="sec" id="pricing" style="background:#efeaf2"><div class="wrap">
+  <div class="head"><span class="planned">Planned launch pricing · not on sale</span><h2>How much will it cost?</h2><p>Free to start with no card, then $8 a month for Pro or $24 a month for a team of up to 5. Nothing is for sale yet.</p></div>
   <div class="minip">
-    <div class="mp"><h3 class="t">Free</h3><div class="p">$0</div><p class="d">3 briefs a month, Executive template, PDF.</p></div>
+    <div class="mp"><h3 class="t">Free</h3><div class="p">$0</div><p class="d">3 briefs a month, Executive template, PDF.</p>{NOCARD}</div>
     <div class="mp pop"><h3 class="t">Pro</h3><div class="p">$8 <small>a month</small></div><p class="d">All templates, no footer, PDF and PNG. Or $72 a year.</p></div>
     <div class="mp"><h3 class="t">Team</h3><div class="p">$24 <small>a month</small></div><p class="d">Everything in Pro for up to 5 people, plus a shared brand kit.</p></div>
   </div>
+  <p class="note">Every plan is planned to include receipts, an AS OF date and UNVERIFIED marks on every brief.</p>
   <a class="more" href="pricing/">See planned pricing {ARROW}</a>
 </div></section>
 {closing(R)}'''
     return page("", "Make Better Briefs · One-page brief. Every fact sourced.",
-                "Make Better Briefs turns a topic, a link or notes into a visual one-page brief with the bottom line up front and a source on every fact. In early access.",
-                body, ld=[APP, glossary_ld()])
+                "Make Better Briefs will turn a topic, a link or notes into a visual one-page brief: the bottom line up front, and a receipt for every fact. In early access.",
+                body, ld=[APP])
 
 
 FC = {"executive": "#5b4c8a", "team": "#2a64c9", "small-business": "#b5652f", "family": "#1e8559", "classroom": "#c2392f"}
@@ -452,6 +610,7 @@ def templates():
     <div><b>Ready to send</b><span>PDF on Free, PDF and PNG on Pro.</span></div>
   </div>
 </div></section>
+{memo_section()}
 {closing(R, "Pick a family. Bring a topic.", "Join early access and tell us the first brief you'd make.")}
 <script type="application/json" id="families">{json.dumps(FAMILIES)}</script>'''
     return page("templates/", "Templates for one-page briefs · Make Better Briefs",
@@ -477,20 +636,20 @@ def samples():
 
 def how():
     R = "../"; A = R + ASSET_REL
-    flow = [("in", "Topic in", "A topic, a link or your notes."), ("search", "Facts with sources", "Each fact keeps the page it came from."),
-            ("tpl", "Template by reader", "Boss, team, members, family or class."), ("page", "One-page brief", "Bottom line first, visuals, a sources footer."),
+    flow = [("in", "Topic in", "A topic, a link or your notes."), ("search", "Facts with receipts", "Each fact keeps its quote and the page it came from."),
+            ("tpl", "Template by reader", "Boss, team, members, family or class."), ("page", "One-page brief", "Bottom line first, visuals, an AS OF date and a sources footer."),
             ("share", "Export", "PDF to print or send (PNG on Pro).")]
     flowh = "".join(f'<div class="fs"><div class="ic">{svg(I[k], 24)}</div><div><span class="n">{i+1:02d}</span><b>{h}</b><span>{p}</span></div></div>' for i, (k, h, p) in enumerate(flow))
     det = [("Bring a topic", "Type a topic, paste a link, or drop in your notes. One subject per brief keeps it to a one-page brief."),
-           ("Sources first", "Facts come from pages that can be opened and checked, and each one keeps its link. Anything that can't be confirmed is marked unverified or left out."),
+           ("Sources first", "Every fact links to the page it came from, and we check that the quoted words are on that page. Anything we can't match to a source is marked UNVERIFIED, not stated as fact."),
            ("Pick by reader", "Choose who's reading and what they need to do: decide, stay on track, show up, follow steps or learn a skill. That picks the template family."),
            ("Read it in a minute", "The brief opens with the bottom line, then shows the detail as timelines, meters, steps or options. Dates are real dates."),
-           ("Edit, then export", "The plan: change any word or section, then export a PDF, or PNG on Pro. The footer lists every source.")]
+           ("Edit, export, re-check", "Change any word or section, then export a PDF (PNG on Pro). The footer lists every source with its receipt. Later, Still true? re-checks every source and tells you what changed.")]
     deth = "".join(f'<div class="card"><h3><span class="n">{i+1:02d}</span>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(det))
     body = phero(R, "How it works", "How it works", "A topic goes in. <em>A sourced one-page brief comes out.</em>",
-                 "Make Better Briefs will take a topic, a link or notes, find facts with sources, and lay them out as a one-page brief for the reader you pick. Below is the process, and a plain account of what exists today.") + f'''
+                 "Make Better Briefs will take a topic, a link or notes, find facts with sources, check each quote on its page, and lay them out as a one-page brief for the reader you pick. Below is the planned process, and a plain account of what exists today.") + f'''
 <section class="sec"><div class="wrap">
-  <div class="head"><p class="eyebrow">The flow</p><h2>How does Make Better Briefs work?</h2><p>Five steps: topic in, facts with sources, template by reader, one-page brief, export.</p></div>
+  <div class="head"><span class="planned">Planned · not open yet</span><h2>How will Make Better Briefs work?</h2><p>Five steps: topic in, facts with receipts, template by reader, one-page brief, export.</p></div>
   <div class="flow">{flowh}</div>
 </div></section>
 
@@ -499,48 +658,50 @@ def how():
   <div class="detail">{deth}<div class="card" style="background:linear-gradient(160deg,var(--night),var(--plum));color:#fff;border:0"><h3 style="color:#fff">See the result</h3><p style="color:rgba(255,255,255,.85)">Every sample brief on this site follows these steps.</p><a class="more" style="color:var(--glow)" href="{R}samples/">Open the samples {ARROW}</a></div></div>
 </div></section>
 
-<section class="sec white"><div class="wrap">
-  <div class="head"><p class="eyebrow">Where it stands</p><h2>What's built and what's coming?</h2><p>The templates and samples are real. The self-serve brief maker is not open yet; that's what early access is for.</p></div>
-  {status_board()}
+{roadmap("What's built and what's coming?", "The templates and samples are real. The self-serve brief maker is not open yet; that's what early access is for.", white=True)}
+
+<section class="sec" id="what"><div class="wrap two top">
+  <div class="head" style="margin:0"><p class="eyebrow">Definitions</p><h2>What is a one-page brief?</h2><p>A one-page brief explains one topic for one reader on a single page: the main point first, then the few facts that support it, each with its source. Here are the terms we use.</p></div>
+  {glossary_html()}
 </div></section>
 
 <section class="sec"><div class="wrap two">
-  <div><p class="eyebrow" style="color:var(--accent2)">Why sources matter</p><h2>Why does every fact need a source?</h2><p class="lead">Because confident isn't the same as correct. AI tools can write fluent text that is wrong. A source under every fact lets your reader check a claim in one click, and lets you stand behind the page you send.</p></div>
+  <div><p class="eyebrow" style="color:var(--accent2)">Why sources matter</p><h2>Why does every fact need a source?</h2><p class="lead">Because confident isn't the same as correct. AI tools can write fluent text that is wrong, and a link alone doesn't show the page says what the text claims. Showing the quote with each source lets your reader check a claim in one click, and lets you stand behind the page you send.</p></div>
   <div class="aboutimg"><img src="{A}hero.webp" alt="A printed one-page brief with charts on a wooden desk beside a coffee cup and a closed laptop" loading="lazy" width="1584" height="672"></div>
 </div></section>
 {closing(R)}'''
     return page("how-it-works/", "How it works · Make Better Briefs",
-                "How Make Better Briefs turns a topic into a sourced one-page brief, step by step, and an honest status of what is built and what is coming.", body,
-                crumbs=[("How it works", "how-it-works/")])
+                "How Make Better Briefs will turn a topic into a one-page brief with a receipt for every fact, step by step, plus what is built and what is coming.", body,
+                crumbs=[("How it works", "how-it-works/")], ld=[glossary_ld()])
 
 def pricing():
     R = "../"
     body = phero(R, "Pricing", "Planned launch pricing", "Simple plans, <em>planned for launch.</em>",
-                 "Make Better Briefs is planned to launch with three plans: Free ($0), Pro ($8 a month or $72 a year) and Team ($24 a month for up to 5 people). Nothing is for sale yet, and prices may change based on what early-access members tell us.") + f'''
+                 "Make Better Briefs is planned to launch with three plans: Free ($0, no card needed), Pro ($8 a month or $72 a year) and Team ($24 a month for up to 5 people). Nothing is for sale yet, and prices may change based on what early-access members tell us.") + f'''
 <section class="sec" style="background:#efeaf2"><div class="wrap">
   <div class="head"><span class="planned">Planned · not on sale yet</span><h2>How much will Make Better Briefs cost?</h2><p>Free covers 3 briefs a month with the Executive template. Pro adds every template, unlimited briefs (fair use) and your own branding. Team is Pro for up to 5 people.</p></div>
   <div class="plans">
-    <div class="plan"><h3 class="tier">Free</h3><div class="for">Try it out</div><div class="price">$0</div><div class="alt"></div>
-      <ul>{li("3 briefs a month")}{li("1 template: Executive (bottom line up front)")}{li("PDF export")}{li("Small “Made with Make Better Briefs” footer")}{li("Brief history", False)}</ul>
+    <div class="plan"><h3 class="tier">Free</h3><div class="for">Try it out</div><div class="price">$0</div><div class="alt">{NOCARD}</div>
+      <ul>{li("3 briefs a month")}{li("Receipts, AS OF date and UNVERIFIED marks")}{li("1 template: Executive (bottom line up front)")}{li("PDF export")}{li("Small “Made with Make Better Briefs” footer")}{li("Brief history", False)}</ul>
       <a class="btn btn-dark" href="{R}early-access/?plan=free">Get early access</a></div>
     <div class="plan pop"><h3 class="tier">Pro</h3><div class="for">For individuals</div><div class="price">$8 <small>a month</small></div><div class="alt">or $72 a year (save 25%)</div>
-      <ul>{li("Unlimited briefs (fair use)")}{li("All templates")}{li("PDF and PNG export")}{li("No footer; your own logo and colors")}{li("Brief history")}</ul>
+      <ul>{li("Unlimited briefs (fair use)")}{li("Receipts, AS OF date and UNVERIFIED marks")}{li("All templates")}{li("PDF and PNG export")}{li("No footer; your own logo and colors")}{li("Brief history")}</ul>
       <a class="btn btn-primary" href="{R}early-access/?plan=pro">Get early access</a></div>
     <div class="plan"><h3 class="tier">Team</h3><div class="for">Up to 5 people</div><div class="price">$24 <small>a month</small></div><div class="alt"></div>
-      <ul>{li("Everything in Pro, for 5 people")}{li("All templates")}{li("Shared brand kit")}{li("Shared library of briefs")}</ul>
+      <ul>{li("Everything in Pro, for 5 people")}{li("Receipts, AS OF date and UNVERIFIED marks")}{li("All templates")}{li("Shared brand kit")}{li("Shared library of briefs")}</ul>
       <a class="btn btn-dark" href="{R}early-access/?plan=team">Get early access</a></div>
   </div>
   <h2 class="sub2">How do the plans compare?</h2>
-  <div class="compare"><table>
+  <div class="compare stackm"><table>
     <caption class="sr">Planned plan comparison</caption>
     <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Team</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Briefs</th><td>3 a month</td><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td></tr>
-      <tr><th scope="row">Templates</th><td>Executive only</td><td>All</td><td>All</td></tr>
-      <tr><th scope="row">Export</th><td>PDF</td><td>PDF and PNG</td><td>PDF and PNG</td></tr>
-      <tr><th scope="row">Branding</th><td>Small footer</td><td>Your logo and colors</td><td>Shared brand kit</td></tr>
-      <tr><th scope="row">Library</th><td>—</td><td>Brief history</td><td>Shared library</td></tr>
-      <tr><th scope="row">People</th><td>1</td><td>1</td><td>Up to 5</td></tr>
+      <tr><th scope="row">Briefs</th><td data-l="Free">3 a month</td><td data-l="Pro">Unlimited (fair use)</td><td data-l="Team">Unlimited (fair use)</td></tr>
+      <tr><th scope="row">Templates</th><td data-l="Free">Executive only</td><td data-l="Pro">All</td><td data-l="Team">All</td></tr>
+      <tr><th scope="row">Export</th><td data-l="Free">PDF</td><td data-l="Pro">PDF and PNG</td><td data-l="Team">PDF and PNG</td></tr>
+      <tr><th scope="row">Branding</th><td data-l="Free">Small footer</td><td data-l="Pro">Your logo and colors</td><td data-l="Team">Shared brand kit</td></tr>
+      <tr><th scope="row">Library</th><td data-l="Free">—</td><td data-l="Pro">Brief history</td><td data-l="Team">Shared library</td></tr>
+      <tr><th scope="row">People</th><td data-l="Free">1</td><td data-l="Pro">1</td><td data-l="Team">Up to 5</td></tr>
     </tbody></table></div>
   <p class="note">Prices in US dollars. Planned for launch and subject to change; nothing can be bought on this site.</p>
 </div></section>
@@ -548,13 +709,14 @@ def pricing():
 <section class="sec"><div class="wrap" style="max-width:800px">
   <div class="head"><p class="eyebrow">Pricing questions</p><h2>Common pricing questions</h2></div>
   <details><summary>Can I buy a plan now?</summary><p>No. Nothing is for sale yet. Join early access and we'll tell you when plans open.</p></details>
+  <details><summary>Will the Free plan need a card?</summary><p>No. The planned Free plan needs no card: 3 briefs a month with the Executive template.</p></details>
   <details><summary>Which template is free?</summary><p>The Executive template, with the bottom line up front. Team, Small Business, Family, Classroom and the newer templates are planned for Pro and Team.</p></details>
   <details><summary>What happens after 3 free briefs in a month?</summary><p>On the planned Free plan, you'd upgrade or wait for the next month.</p></details>
   <a class="more" href="{R}faq/">All questions {ARROW}</a>
 </div></section>
 {closing(R, "Tell us which plan you'd pick.", "It's one question on the early-access form, and it helps us decide what to build first.")}'''
     return page("pricing/", "Planned pricing · Make Better Briefs",
-                "Planned launch pricing: Free ($0, 3 briefs a month), Pro ($8 a month or $72 a year) and Team ($24 a month for up to 5). Nothing is for sale yet.", body,
+                "Planned launch pricing: Free ($0, no card needed, 3 briefs a month), Pro ($8 a month or $72 a year) and Team ($24 a month for up to 5). Nothing is for sale yet.", body,
                 crumbs=[("Pricing", "pricing/")], ld=[APP])
 
 def faq():
@@ -569,11 +731,13 @@ def faq():
      ("briefs", "The briefs", [
        ("What is a one-page brief?", "A single page that explains one topic for one reader: the main point first, then the few facts that support it, each with its source."),
        ("What does BLUF mean?", f'BLUF stands for bottom line up front: putting the main point at the very start. The U.S. Army\'s correspondence rules name it one of two essential requirements of Army writing (<a href="{AR2550}" rel="noopener">AR 25-50, para. 1-38b</a>).'),
-       ("How is it different from ChatGPT?", "ChatGPT, Claude and Gemini are general assistants that can write a summary when you ask. Make Better Briefs will use AI too, but for one job: a designed one-page brief with the bottom line first, a source on every fact and unchecked claims flagged, without writing a prompt or laying out the page yourself."),
-       ("Where do the facts come from?", "Every fact links to its source in the footer. Anything that couldn't be verified is marked as unverified, or left out."),
+       ("How is it different from ChatGPT?", "ChatGPT, Claude and Gemini are general assistants that can write a summary when you ask. Make Better Briefs will use AI too, but for one job: a designed one-page brief with the bottom line first, a receipt for every fact, and anything we can't match to a source marked UNVERIFIED, without writing a prompt or laying out the page yourself."),
+       ("Where do the facts come from?", "Every fact links to the page it came from, and we check that the quoted words are on that page. Each fact shows its receipt: the quote, the link and the date we checked. Anything we can't match to a source is marked UNVERIFIED, not stated as fact. A source link shows where a fact came from. It doesn't prove the source is right. That's why we show you the quote. This is how the planned brief maker will work; it isn't open yet."),
+       ("What does the AS OF date mean?", "AS OF [date]: what the sources said when we built your brief. Sources can change after that date."),
+       ("What does Still true? do?", "Planned for the first version: Still true? re-checks every source and tells you what changed. It checks whether each source still says what your brief quotes, and which pages changed or are gone. It can't tell you whether the world has changed if the source hasn't."),
        ("Can I edit the brief?", "That's the plan: every word and section will be editable before you export."),
        ("What size is a brief?", "A one-page brief is one letter-size page. Never a second sheet."),
-       ("Were the samples made by the tool?", f'The <a href="{R}samples/">samples</a> were made with our templates and checked against their sources on the date shown. The self-serve brief maker isn\'t open yet.'),
+       ("Were the samples made by the tool?", f'No. The <a href="{R}samples/">samples</a> were made with our templates and checked against their sources on the date shown. The self-serve brief maker, with its quote check, isn\'t open yet.'),
      ]),
      ("plans", "Plans", [
        ("Which template is free?", "The Executive template, with the bottom line up front. Team, Small Business, Family and Classroom are planned for Pro and Team."),
@@ -595,7 +759,7 @@ def faq():
 {closing(R, "Still curious?", "Join early access. The form has a box for the first brief you'd make.")}'''
     import re
     qa = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for _, _, qs in groups for q, a in qs]
-    return page("faq/", "FAQ · Make Better Briefs", "Answers about Make Better Briefs: early access, where the facts come from, editing, planned plans, AI and how your answers are used.", body,
+    return page("faq/", "FAQ · Make Better Briefs", "Answers about Make Better Briefs: early access, where the facts come from, receipts, AS OF dates, Still true?, editing, planned plans, AI and how your answers are used.", body,
                 crumbs=[("FAQ", "faq/")], ld=[{"@type": "FAQPage", "@id": SITE + "faq/#faq", "mainEntity": qa}])
 
 def about():
@@ -751,10 +915,10 @@ PAGES = [("index.html", home), ("templates/index.html", templates), ("samples/in
 def llms_txt():
     _cat = json.load(open(os.path.join(HERE, "data", "template-catalog.json")))
     _nt = sum(len(f["t"]) for f in _cat["fields"]); _nf = len(_cat["fields"])
-    pages = [("", "Home", "What Make Better Briefs is, what a one-page brief is, how it differs from a general chat assistant, status and planned pricing."),
-             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom) and {_nt} template ideas across {_nf} fields, including the new Creative Bio."),
+    pages = [("", "Home", "What Make Better Briefs is, the proof printed on every brief (receipts, AS OF date, UNVERIFIED flags), the planned first-version screens, Still true?, how it compares with other AI one-page tools, the roadmap and planned pricing."),
+             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom), {_nt} template ideas across {_nf} fields including the new Creative Bio, and the planned BLUF memo template."),
              ("samples/", "Sample briefs", "Seven finished sample one-page briefs with sources, as images and PDFs."),
-             ("how-it-works/", "How it works", "The five-step process (topic, sourced facts, template by reader, one-page brief, export) and what is built versus coming."),
+             ("how-it-works/", "How it works", "The planned five-step process (topic, facts with receipts, template by reader, one-page brief, export), the roadmap, and definitions of one-page brief, BLUF, receipt, AS OF date and UNVERIFIED flag."),
              ("pricing/", "Planned pricing", "Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet."),
              ("faq/", "FAQ", "Early access, where facts come from, editing, plans, AI training and data use."),
              ("about/", "About", "Who makes it (One to Better) and why."),
@@ -772,7 +936,11 @@ Key facts:
 - BLUF means bottom line up front: putting the main point at the start. U.S. Army Regulation 25-50, para. 1-38b, names it one of two essential requirements of Army writing ({AR2550}).
 - Five template families: Executive (planned Free), Team, Small Business, Family, Classroom (planned Pro and Team).
 - Planned launch pricing (not on sale): Free $0 (3 briefs a month, Executive template, PDF, small footer); Pro $8 a month or $72 a year; Team $24 a month for up to 5 people.
-- Unverified claims are marked or left out. Every brief is one letter-size page.
+- Proof on the page (planned for the first version, not built yet): every fact links to the page it came from, and the quoted words are checked on that page. Each fact shows its receipt: the quote, the link and the date checked. Anything that can't be matched to a source is marked UNVERIFIED, not stated as fact.
+- AS OF [date]: what the sources said when the brief was built. Planned "Still true?" re-checks every source and reports what changed; it checks whether the source still says it, not whether the world changed.
+- A source link shows where a fact came from. It doesn't prove the source is right. That's why the quote is shown.
+- Planned before paid plans: PDF, Word and PowerPoint upload; share a brief as a link. A BLUF memo template is planned later.
+- Every brief is one letter-size page. The planned Free plan needs no card.
 
 ## Pages
 {lines}

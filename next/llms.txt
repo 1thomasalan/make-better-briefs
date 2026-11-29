@@ -7,13 +7,17 @@ Key facts:
 - BLUF means bottom line up front: putting the main point at the start. U.S. Army Regulation 25-50, para. 1-38b, names it one of two essential requirements of Army writing (https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42124-AR_25-50-007-WEB-13.pdf).
 - Five template families: Executive (planned Free), Team, Small Business, Family, Classroom (planned Pro and Team).
 - Planned launch pricing (not on sale): Free $0 (3 briefs a month, Executive template, PDF, small footer); Pro $8 a month or $72 a year; Team $24 a month for up to 5 people.
-- Unverified claims are marked or left out. Every brief is one letter-size page.
+- Proof on the page (planned for the first version, not built yet): every fact links to the page it came from, and the quoted words are checked on that page. Each fact shows its receipt: the quote, the link and the date checked. Anything that can't be matched to a source is marked UNVERIFIED, not stated as fact.
+- AS OF [date]: what the sources said when the brief was built. Planned "Still true?" re-checks every source and reports what changed; it checks whether the source still says it, not whether the world changed.
+- A source link shows where a fact came from. It doesn't prove the source is right. That's why the quote is shown.
+- Planned before paid plans: PDF, Word and PowerPoint upload; share a brief as a link. A BLUF memo template is planned later.
+- Every brief is one letter-size page. The planned Free plan needs no card.
 
 ## Pages
-- [Home](https://makebetterbriefs.com/): What Make Better Briefs is, what a one-page brief is, how it differs from a general chat assistant, status and planned pricing.
-- [Templates](https://makebetterbriefs.com/templates/): The five template families (Executive, Team, Small Business, Family, Classroom) and 80 template ideas across 19 fields, including the new Creative Bio.
+- [Home](https://makebetterbriefs.com/): What Make Better Briefs is, the proof printed on every brief (receipts, AS OF date, UNVERIFIED flags), the planned first-version screens, Still true?, how it compares with other AI one-page tools, the roadmap and planned pricing.
+- [Templates](https://makebetterbriefs.com/templates/): The five template families (Executive, Team, Small Business, Family, Classroom), 80 template ideas across 19 fields including the new Creative Bio, and the planned BLUF memo template.
 - [Sample briefs](https://makebetterbriefs.com/samples/): Seven finished sample one-page briefs with sources, as images and PDFs.
-- [How it works](https://makebetterbriefs.com/how-it-works/): The five-step process (topic, sourced facts, template by reader, one-page brief, export) and what is built versus coming.
+- [How it works](https://makebetterbriefs.com/how-it-works/): The planned five-step process (topic, facts with receipts, template by reader, one-page brief, export), the roadmap, and definitions of one-page brief, BLUF, receipt, AS OF date and UNVERIFIED flag.
 - [Planned pricing](https://makebetterbriefs.com/pricing/): Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet.
 - [FAQ](https://makebetterbriefs.com/faq/): Early access, where facts come from, editing, plans, AI training and data use.
 - [About](https://makebetterbriefs.com/about/): Who makes it (One to Better) and why.

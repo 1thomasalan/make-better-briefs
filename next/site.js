@@ -82,3 +82,44 @@ window.mbbTrack = function (name) { try { if (window.fathom && typeof window.fat
     });
   }
 })();
+
+// Tabs (home: first-version screens). Arrow keys, Home/End; #step-N deep link.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  if (!tabs.length) return;
+  function sel(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { sel(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, j = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); sel(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  var m = location.hash.match(/^#step-(\d)$/); if (m && tabs[m[1] - 1]) sel(tabs[m[1] - 1]);
+})();
+// Compact roadmap on phones: only Ready now starts open (tap to open).
+(function () {
+  // On wider screens the roadmap columns stay open: the summary is a heading, not a toggle.
+  document.querySelectorAll('.status.four summary').forEach(function (sm) {
+    sm.addEventListener('click', function (e) { if (innerWidth >= 600) e.preventDefault(); });
+  });
+  if (innerWidth >= 600) return;
+  document.querySelectorAll('.status.four details:not(.ready)').forEach(function (d) { d.open = false; });
+})();
+
+// Compare table on phones: first 6 rows, then "Show 4 more rows".
+(function () {
+  var btn = document.querySelector('.cmpmore'), rows = document.querySelectorAll('.cmp tr.cmx');
+  if (!btn || !rows.length || innerWidth > 640) return;
+  var set = function (open) { rows.forEach(function (r) { r.hidden = !open; }); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Show fewer rows' : 'Show ' + rows.length + ' more rows'; };
+  btn.hidden = false; set(false);
+  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+})();
