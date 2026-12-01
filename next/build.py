@@ -26,7 +26,7 @@ ASSET_REL = "assets/"                # sample images + PDFs live in next/assets/
 GSC_VERIFICATION = ""                # Google Search Console "HTML tag" content value, e.g. "abc123..." → <meta name="google-site-verification">
 FATHOM_SITE_ID = ""                  # Fathom Analytics Site ID, e.g. "ABCDEFGH". Empty = no analytics script on any page.
 
-V = "20261130a"                      # cache-buster for css/js
+V = "20261202a"                      # cache-buster for css/js
 
 # ---- Early-access form wiring: the ONLY place to change when beehiiv is ready -------------------------------
 # provider: "none" (preview: shows "not connected yet", sends nothing) | "relay" (POST JSON to FORM_ENDPOINT)
@@ -338,7 +338,7 @@ ASOF_SAMPLE = "2026-11-25"
 PROOF_CAVEAT = "A source link shows where a fact came from. It doesn’t prove the source is right. That’s why we show you the quote."
 
 def made_with(R):
-    return f'<img class="madew" src="{R}assets/brand/mbb-made-with-light.svg" alt="Made with Make Better Briefs" width="110" height="12">'
+    return f'<span class="madew"><img src="{R}assets/brand/mbb-icon.svg" alt="" width="11" height="11">Made with <b>makebetterbriefs.com</b></span>'
 
 def mini_brief(R, pins=True, edit=False, asof=ASOF_SAMPLE, label=True):
     p = lambda n, style: f'<span class="pinn" style="{style}" aria-hidden="true">{n}</span>' if pins else ''
@@ -484,7 +484,7 @@ def memo_section():
     <p><b>2. Background.</b> Two or three sourced facts, each numbered to the footer.</p>
     <p><b>3. Discussion.</b> Options with cost and risk, one line each.</p>
     <p><b>4. Recommendation.</b> The action, the owner and the date.</p>
-    <div class="sf">SOURCES ¹ … ² … · AS OF [date] · Made with Make Better Briefs</div>
+    <div class="sf">SOURCES ¹ … ² … · AS OF [date] · Made with makebetterbriefs.com</div>
   </div>
   <div>
     <div class="head" style="margin:0"><span class="planned">Planned template</span><h2>Is there a template for BLUF memos?</h2><p>Planned: a BLUF memo template that opens with the bottom line, then background, discussion and a recommendation, on a one-page brief with a receipt for every fact.</p></div>
@@ -737,7 +737,7 @@ def pricing():
   <div class="head"><span class="planned">Planned · not on sale yet</span><h2>How much will Make Better Briefs cost?</h2><p>Free covers 3 briefs a month with the Executive template. Pro adds every template, unlimited briefs (fair use) and your own branding. Team is Pro for up to 5 people.</p></div>
   <div class="plans">
     <div class="plan"><h3 class="tier">Free</h3><div class="for">Try it out</div><div class="price">$0</div><div class="alt">{NOCARD}</div>
-      <ul>{li("3 briefs a month")}{li("Receipts, AS OF date and UNVERIFIED marks")}{li("1 template: Executive (bottom line up front)")}{li("PDF export")}{li("Small “Made with Make Better Briefs” footer")}{li("Brief history", False)}</ul>
+      <ul>{li("3 briefs a month")}{li("Receipts, AS OF date and UNVERIFIED marks")}{li("1 template: Executive (bottom line up front)")}{li("PDF export")}{li("Small “Made with makebetterbriefs.com” footer")}{li("Brief history", False)}</ul>
       <a class="btn btn-dark" href="{R}early-access/?plan=free">Get early access</a></div>
     <div class="plan pop"><h3 class="tier">Pro</h3><div class="for">For individuals</div><div class="price">$8 <small>a month</small></div><div class="alt">or $72 a year (save 25%)</div>
       <ul>{li("Unlimited briefs (fair use)")}{li("Receipts, AS OF date and UNVERIFIED marks")}{li("All templates")}{li("PDF and PNG export")}{li("No footer; your own logo and colors")}{li("Brief history")}</ul>

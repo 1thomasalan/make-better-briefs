@@ -726,7 +726,7 @@ img{height:auto}
 .proofband .eyebrow{color:var(--band-accent)}
 @media (max-width:900px){.proofband .wrap{grid-template-columns:1fr;gap:28px}}
 .mb .made{color:var(--print-made);align-items:center}
-.mb .made .madew{height:12px;width:auto}
+.mb .made .madew{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#6b7280;white-space:nowrap}.mb .made .madew img{width:11px;height:11px}.mb .made .madew b{color:#141831;font-weight:600}
 .mb .sf{line-height:1.5}
 /* proof cards: visuals */
 .asofb.big{font-size:12px;padding:6px 10px}
