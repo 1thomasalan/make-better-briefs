@@ -26,7 +26,7 @@ ASSET_REL = "assets/"                # sample images + PDFs live in next/assets/
 GSC_VERIFICATION = ""                # Google Search Console "HTML tag" content value, e.g. "abc123..." → <meta name="google-site-verification">
 FATHOM_SITE_ID = ""                  # Fathom Analytics Site ID, e.g. "ABCDEFGH". Empty = no analytics script on any page.
 
-V = "20261202a"                      # cache-buster for css/js
+V = "20261203a"                      # cache-buster for css/js
 
 # ---- Early-access form wiring: the ONLY place to change when beehiiv is ready -------------------------------
 # provider: "none" (preview: shows "not connected yet", sends nothing) | "relay" (POST JSON to FORM_ENDPOINT)
@@ -145,6 +145,24 @@ SAMPLES = [
  ("newsletter-story", "Newsletter Story Brief · Executive family", "pro", "The Workbench, Issue 07: Easy to find. Easy to trust.",
   "A company newsletter turned into one connected story: the issue in 20 seconds, three figures, five big ideas with a For you line on each, the thread that links them, and one call to action. Reusable for any newsletter, digest or roundup.",
   "Fictional sample: the company, logo, people, stories and figures are invented, labeled on the page. Images generated for this sample.", "2026-11-30", True),
+ ("report-in-one-page", "Report in one page · Executive family", "pro", "AI is scaling faster than the systems around it",
+  "Stanford HAI's 425-page AI Index 2026 on one page: the bottom line, six findings pinned to their page numbers, headline numbers, what the report recommends, and what it leaves out.",
+  "Source: Stanford HAI, The AI Index 2026 Annual Report (April 2026), with a printed page number on every fact. One figure is flagged UNVERIFIED where the report gives two baselines.", "2026-12-03", False),
+ ("weekly-digest", "Weekly digest · Executive family", "pro", "The week assistants started working on their own",
+  "One week of AI assistant news (Nov 26 to Dec 2, 2026) on one page: a day-by-day ribbon, the week in one line, six stories each with why it matters, what to watch next week, and what was left out.",
+  "Sources: OpenAI, Google (via 9to5Google), Microsoft Tech Community, The National, heise, Opera, TechCrunch, OpenAI Help Center. Every story carries its publish date.", "2026-12-03", False),
+ ("what-we-know", "What we know, what we don't · Executive family", "pro", "Microplastics and your health",
+  "A calm snapshot of an uncertain topic: seven known findings with a confidence meter and the source's own words, five open questions with who is working on them, and what would change the picture.",
+  "Sources: WHO, EFSA (European Food Safety Authority), NIEHS (US National Institute of Environmental Health Sciences), NEJM, Germany's BfR, Plastics Engineering. General information, not medical advice.", "2026-12-03", False),
+ ("meeting-prep", "Meeting prep brief · Executive family", "pro", "Battery drop-off pilot with the City of Larkfield",
+  "Two minutes before a meeting: the meeting card, three things to walk in knowing, a minute-by-minute agenda, the people across the table, context with receipts, the asks both ways, landmines and what is not confirmed.",
+  "Fictional sample: the store, the city and the people are invented, labeled on the page. Context facts: US EPA (Environmental Protection Agency) and The Battery Network, formerly Call2Recycle.", "2026-12-03", True),
+ ("comparison", "Side-by-side comparison · Family look", "pro", "Which $20 AI assistant plan?",
+  "Four AI assistant plans on the same eight facts, each price dated, with one pick, best-for chips, a price chart, and a box for what could not be confirmed.",
+  "Sources: each maker's own pricing and help pages (OpenAI, Anthropic, Google, Perplexity, Microsoft), read 2026-12-03. Prices change; Perplexity's price is marked UNVERIFIED.", "2026-12-03", False),
+ ("fact-sheet", "Fact sheet · Small Business family", "pro", "Noise-induced hearing loss",
+  "Key facts for a library, school or community group: a headline number, six fact tiles with receipts, how loud everyday sounds are, who it affects, myth vs fact, and where to get help.",
+  "Sources: NIDCD (National Institute on Deafness and Other Communication Disorders), CDC, WHO. The sharing library is a fictional sample. General information, not medical advice.", "2026-12-03", False),
 ]
 SAMPLE = {s[0]: s for s in SAMPLES}
 
@@ -519,7 +537,7 @@ def compare_section():
 </div></section>'''
 
 def roadmap(h2="What’s ready, and what comes next?", p="The templates and sample briefs are ready. The first version of the brief maker is next, then file upload and share links before any paid plan.", white=False, sid="status"):
-    cols = [("ready", "Ready now", CHECK, ["Five template families, tested on real topics", "Eight sample briefs you can open as PDFs", "This website and the early-access list"]),
+    cols = [("ready", "Ready now", CHECK, ["Five template families, tested on real topics", "Fourteen sample briefs you can open as PDFs", "This website and the early-access list"]),
             ("next", "First version", CLOCK, ["Brief maker with the Executive template", "Start from a topic, a link or pasted text", "Quote check, AS OF date and UNVERIFIED marks on every brief", "Edit every line, then export a PDF", "Still true? re-check"]),
             ("gate", "Before paid plans", CLOCK, ["Upload a PDF, Word or PowerPoint file", "Share a brief as a link", "Accounts and sign-in"]),
             ("later", "Later", DASH, ["All templates, including the BLUF memo", "PNG export, your logo and colors", "Team brand kit and shared library", "Paid plans"])]
@@ -586,7 +604,7 @@ def home():
 
 FC = {"executive": "#5b4c8a", "team": "#2a64c9", "small-business": "#b5652f", "family": "#1e8559", "classroom": "#c2392f"}
 FN = {"executive": "Executive", "team": "Team", "small-business": "Small Business", "family": "Family", "classroom": "Classroom"}
-THUMB = {"Decision memo": "executive", "Weekly team status": "team", "Weather & closure plan": "small-business", "Step-by-step how-to": "family", "Skill lesson": "classroom", "Year in Review": "year-in-review", "Creative Bio": "creative-bio", "Newsletter Story Brief": "newsletter-story"}
+THUMB = {"Decision memo": "executive", "Weekly team status": "team", "Weather & closure plan": "small-business", "Step-by-step how-to": "family", "Skill lesson": "classroom", "Year in Review": "year-in-review", "Creative Bio": "creative-bio", "Newsletter Story Brief": "newsletter-story", "Report in one page": "report-in-one-page", "Weekly digest": "weekly-digest", "What we know, what we don't": "what-we-know", "Meeting prep brief": "meeting-prep", "Side-by-side comparison": "comparison", "Fact sheet": "fact-sheet"}
 def catalog_html(cat, R, A):
     out = []
     for i, f in enumerate(cat["fields"]):
@@ -676,16 +694,16 @@ def templates():
 def samples():
     R = "../"; A = R + ASSET_REL
     cards = "".join(sample_card(s[0], R, A) for s in SAMPLES)
-    body = phero(R, "Samples", "Sample briefs", "Eight sample briefs. <em>Open any of them.</em>",
-                 "These are eight finished one-page briefs made with our templates, one per template family plus a Year in Review, a Creative Bio and a Newsletter Story Brief. Five cover real topics with sources; three use sample or fictional data, labeled on the page.") + f'''
+    body = phero(R, "Samples", "Sample briefs", "Fourteen sample briefs. <em>Open any of them.</em>",
+                 "These are fourteen finished one-page briefs made with our templates: one per template family, plus Year in Review, Creative Bio, Newsletter Story Brief, Report in one page, Weekly digest, What we know, Meeting prep brief, Side-by-side comparison and Fact sheet. Ten cover real topics with sources; four use sample or fictional data, labeled on the page.") + f'''
 <section class="sec tint"><div class="wrap">
-  <div class="head"><h2>Which sample briefs can I open?</h2><p>All eight, full size or as a PDF: Executive, Family, Team, Small Business, Classroom, Year in Review, Creative Bio and Newsletter Story Brief.</p></div>
+  <div class="head"><h2>Which sample briefs can I open?</h2><p>All fourteen, full size or as a PDF. The six newest (December 2026) are Report in one page, Weekly digest, What we know, Meeting prep brief, Side-by-side comparison and Fact sheet.</p></div>
   <div class="gal">{cards}</div>
-  <p class="note">Samples dated as shown and checked against their sources on that date; facts can change after. Illustrations were generated for each template, except Creative Bio, which uses public-domain Library of Congress photographs. Sample names and numbers are labeled on each page; the Newsletter Story Brief&rsquo;s company, logo and people are fictional.</p>
+  <p class="note">Samples dated as shown and checked against their sources on that date; facts can change after. Illustrations were generated for the first eight templates, except Creative Bio, which uses public-domain Library of Congress photographs; the six newest use charts and type only. Sample names and numbers are labeled on each page; the Newsletter Story Brief and Meeting prep brief use fictional organizations and people.</p>
 </div></section>
 {closing(R, "Want one of these for your own topic?", "The brief maker isn't open yet. Join early access and tell us what you'd brief first.")}'''
     return page("samples/", "Sample one-page briefs · Make Better Briefs",
-                "Eight sample one-page briefs, from an EU AI Act board memo to a newsletter story, each with its sources or labeled sample data. View full size or open the PDF.", body,
+                "Fourteen sample one-page briefs, from an EU AI Act board memo to an AI report on one page, each with its sources or labeled sample data. View full size or open the PDF.", body,
                 crumbs=[("Samples", "samples/")],
                 ld=[{"@type": "ItemList", "name": "Sample one-page briefs", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "DigitalDocument", "name": H.unescape(x[3]), "encodingFormat": "application/pdf", "url": SITE + "assets/pdf/mbb-sample-" + x[0] + ".pdf", "dateModified": x[6], "description": x[4]}} for i, x in enumerate(SAMPLES)]}])
 
@@ -697,7 +715,7 @@ def how():
     flowh = "".join(f'<div class="fs"><div class="ic">{svg(I[k], 24)}</div><div><span class="n">{i+1:02d}</span><b>{h}</b><span>{p}</span></div></div>' for i, (k, h, p) in enumerate(flow))
     det = [("Bring a topic", "Type a topic, paste a link, or drop in your notes. One subject per brief keeps it to a one-page brief."),
            ("Sources first", "Every fact links to the page it came from, and we check that the quoted words are on that page. Anything we can't match to a source is marked UNVERIFIED, not stated as fact."),
-           ("Pick by reader", "Choose who's reading and what they need to do: decide, stay on track, show up, follow steps or learn a skill. That picks the template family."),
+           ("Pick by reader, name it", "Choose who's reading and what they need to do: decide, stay on track, show up, follow steps or learn a skill. That picks the template family. Then give the brief its title, or let us suggest one for you to approve."),
            ("Read it in a minute", "The brief opens with the bottom line, then shows the detail as timelines, meters, steps or options. Dates are real dates."),
            ("Edit, export, re-check", "Change any word or section, then export a PDF (PNG on Pro). The footer lists every source with its receipt. Later, Still true? re-checks every source and tells you what changed.")]
     deth = "".join(f'<div class="card"><h3><span class="n">{i+1:02d}</span>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(det))
@@ -971,8 +989,8 @@ def llms_txt():
     _cat = json.load(open(os.path.join(HERE, "data", "template-catalog.json")))
     _nt = sum(len(f["t"]) for f in _cat["fields"]); _nf = len(_cat["fields"])
     pages = [("", "Home", "What Make Better Briefs is, the proof printed on every brief (receipts, AS OF date, UNVERIFIED flags), the planned first-version screens, Still true?, how it compares with other AI one-page tools, the roadmap and planned pricing."),
-             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom), {_nt} template ideas across {_nf} fields including the new Newsletter Story Brief and Creative Bio, and the planned BLUF memo template."),
-             ("samples/", "Sample briefs", "Eight finished sample one-page briefs with sources, as images and PDFs."),
+             ("templates/", "Templates", f"The five template families (Executive, Team, Small Business, Family, Classroom), {_nt} template ideas across {_nf} fields including the new Report in one page, Weekly digest, What we know, Meeting prep brief, Side-by-side comparison and Fact sheet, and the planned BLUF memo template."),
+             ("samples/", "Sample briefs", "Fourteen finished sample one-page briefs with sources, as images and PDFs."),
              ("how-it-works/", "How it works", "The planned five-step process (topic, facts with receipts, template by reader, one-page brief, export), the roadmap, and definitions of one-page brief, BLUF, receipt, AS OF date and UNVERIFIED flag."),
              ("pricing/", "Planned pricing", "Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet."),
              ("faq/", "FAQ", "Early access, where facts come from, editing, plans, AI training and data use."),

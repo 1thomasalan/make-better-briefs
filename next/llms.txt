@@ -15,8 +15,8 @@ Key facts:
 
 ## Pages
 - [Home](https://makebetterbriefs.com/): What Make Better Briefs is, the proof printed on every brief (receipts, AS OF date, UNVERIFIED flags), the planned first-version screens, Still true?, how it compares with other AI one-page tools, the roadmap and planned pricing.
-- [Templates](https://makebetterbriefs.com/templates/): The five template families (Executive, Team, Small Business, Family, Classroom), 81 template ideas across 19 fields including the new Newsletter Story Brief and Creative Bio, and the planned BLUF memo template.
-- [Sample briefs](https://makebetterbriefs.com/samples/): Eight finished sample one-page briefs with sources, as images and PDFs.
+- [Templates](https://makebetterbriefs.com/templates/): The five template families (Executive, Team, Small Business, Family, Classroom), 86 template ideas across 20 fields including the new Report in one page, Weekly digest, What we know, Meeting prep brief, Side-by-side comparison and Fact sheet, and the planned BLUF memo template.
+- [Sample briefs](https://makebetterbriefs.com/samples/): Fourteen finished sample one-page briefs with sources, as images and PDFs.
 - [How it works](https://makebetterbriefs.com/how-it-works/): The planned five-step process (topic, facts with receipts, template by reader, one-page brief, export), the roadmap, and definitions of one-page brief, BLUF, receipt, AS OF date and UNVERIFIED flag.
 - [Planned pricing](https://makebetterbriefs.com/pricing/): Planned launch plans: Free $0, Pro $8/month or $72/year, Team $24/month for up to 5. Nothing is for sale yet.
 - [FAQ](https://makebetterbriefs.com/faq/): Early access, where facts come from, editing, plans, AI training and data use.
@@ -34,3 +34,9 @@ Key facts:
 - [2026 Year in Review (Year in Review template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-year-in-review.pdf)
 - [Dorothea Lange, documentary photographer (Creative Bio template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-creative-bio.pdf)
 - [The Workbench, Issue 07: Easy to find. Easy to trust. (Newsletter Story Brief template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-newsletter-story.pdf)
+- [AI is scaling faster than the systems around it (Report in one page template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-report-in-one-page.pdf)
+- [The week assistants started working on their own (Weekly digest template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-weekly-digest.pdf)
+- [Microplastics and your health (What we know, what we don't template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-what-we-know.pdf)
+- [Battery drop-off pilot with the City of Larkfield (Meeting prep brief template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-meeting-prep.pdf)
+- [Which $20 AI assistant plan? (Side-by-side comparison template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-comparison.pdf)
+- [Noise-induced hearing loss (Fact sheet template, PDF)](https://makebetterbriefs.com/assets/pdf/mbb-sample-fact-sheet.pdf)
